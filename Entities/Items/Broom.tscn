@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dhnd0k6e4gd0b"]
+
+[ext_resource type="PackedScene" uid="uid://dkce3fg4tnlhy" path="res://Entities/Items/Item.tscn" id="1_slrxp"]
+[ext_resource type="Script" uid="uid://doh23mtqipuar" path="res://Entities/Items/Lightsaber.gd" id="2_3xle4"]
+[ext_resource type="Texture2D" uid="uid://cbheaua407i23" path="res://Assets/Images/broom.png" id="3_slrxp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p4aqc"]
+radius = 5.0
+height = 26.0
+
+[node name="Lightsaber" instance=ExtResource("1_slrxp")]
+script = ExtResource("2_3xle4")
+max_durability = 30.0
+enemy_knockback = 150.0
+player_knockback = 1200.0
+damage = 2.0
+disabled_ratio = 0.6
+launch_mag = 800.0
+
+[node name="Shadow" parent="." index="0"]
+position = Vector2(0, 1)
+scale = Vector2(2.6, 0.888889)
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -6)
+rotation = 1.5708
+texture = ExtResource("3_slrxp")
+
+[node name="CollisionShape2D" parent="HurtBox" index="0"]
+position = Vector2(0, -18)
+shape = SubResource("CapsuleShape2D_p4aqc")

@@ -1,0 +1,94 @@
+[gd_scene load_steps=14 format=4 uid="uid://cmsykunvoqqkd"]
+
+[ext_resource type="Script" uid="uid://bucsqrqttiofb" path="res://Rooms/Floor03/Start/RoomFloor03Start.gd" id="1_by1n0"]
+[ext_resource type="TileSet" uid="uid://cu24qegkj6sn8" path="res://Tiles/tiles.tres" id="2_fplu4"]
+[ext_resource type="TileSet" uid="uid://bh203btlbyh8l" path="res://Tiles/fade.tres" id="4_0ytxc"]
+[ext_resource type="TileSet" uid="uid://c3753iwn624bx" path="res://Tiles/props.tres" id="4_kakio"]
+[ext_resource type="Texture2D" uid="uid://b2hpyl3ejof0c" path="res://Assets/Images/collision.png" id="5_7as5x"]
+[ext_resource type="PackedScene" uid="uid://dysn6j2idxheh" path="res://Tiles/Exits/Barrier/Barrier.tscn" id="6_fvdgr"]
+[ext_resource type="PackedScene" uid="uid://ba2g0ptjwlgxb" path="res://Rooms/Opening/TestTube.tscn" id="9_by1n0"]
+[ext_resource type="Texture2D" uid="uid://d10wk0khconih" path="res://Assets/Images/test_tube_broken.png" id="10_kakio"]
+[ext_resource type="PackedScene" uid="uid://dkvcqh08ahr5s" path="res://Entities/Player/Player.tscn" id="12_f2eki"]
+[ext_resource type="PackedScene" uid="uid://dyc8olas6q4u0" path="res://Entities/Items/Crowbar.tscn" id="15_uvpqb"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mi7ia"]
+texture = ExtResource("5_7as5x")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/z_index = 11
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_qjt84"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 9
+physics_layer_0/collision_mask = 9
+sources/0 = SubResource("TileSetAtlasSource_mi7ia")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jnrrn"]
+size = Vector2(80, 48)
+
+[node name="Room" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_by1n0")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAJAAQAAQAAAAAAAAAJAAUAAQAAAAAAAAAJAAYAAQAAAAAAAAAJAAcAAQAAAAAAAAAKAAQAAQAAAAAAAAAKAAUAAQAAAAAAAAAKAAYAAQAAAAAAAAAKAAcAAQAAAAAAAAALAAQAAQAAAAAAAAALAAUAAQAAAAAAAAALAAYAAQAAAAAAAAALAAcAAQAAAAAAAAAMAAQAAQAAAAAAAAAMAAUAAQAAAAAAAAAMAAYAAQAAAAAAAAAMAAcAAQAAAAAAAAANAAQAAQAAAAAAAAANAAUAAQAAAAAAAAANAAYAAQAAAAAAAAANAAcAAQAAAAAAAAAOAAQAAQAAAAAAAAAOAAUAAQAAAAAAAAAOAAYAAQAAAAAAAAAOAAcAAQAAAAAAAAAIAAQAAQAAAAAAAAAIAAUAAQAAAAAAAAAIAAYAAQAAAAAAAAAIAAcAAQAAAAAAAAAIAAMAAQAAAAAAAAAJAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAMAAQAAAAAAAAAMAAMAAQAAAAAAAAANAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAAIAAkAAQAAAAAAAAAJAAkAAQAAAAAAAAAKAAkAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAkAAQAAAAAAAAAOAAkAAQAAAAAAAAAPAAkAAQAAAAAAAAAQAAkAAQAAAAAAAAARAAkAAQAAAAAAAAASAAkAAQAAAAAAAAAIAAoAAQAAAAAAAAAJAAoAAQAAAAAAAAAKAAoAAQAAAAAAAAALAAoAAQAAAAAAAAAMAAoAAQAAAAAAAAANAAoAAQAAAAAAAAAOAAoAAQAAAAAAAAAPAAoAAQAAAAAAAAAQAAoAAQAAAAAAAAARAAoAAQAAAAAAAAASAAoAAQAAAAAAAAAIAAgAAQAAAAAAAAAJAAgAAQAAAAAAAAAKAAgAAQAAAAAAAAALAAgAAQAAAAAAAAAMAAgAAQAAAAAAAAANAAgAAQAAAAAAAAAOAAgAAQAAAAAAAAA=")
+tile_set = ExtResource("2_fplu4")
+
+[node name="Wall" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAALAAEAAQACAAEAAAAKAAEAAQACAAEAAAAJAAIAAQABAAAAAAAJAAMAAQABAAAAAAAKAAIAAQABAAAAAAAKAAMAAQABAAAAAAALAAIAAQABAAAAAAALAAMAAQABAAAAAAAJAAEAAQACAAEAAAAOAAEAAQADAAEAAAAOAAIAAQABAAAAAAAOAAMAAQABAAAAAAAMAAEAAQACAAEAAAAMAAIAAQABAAAAAAAMAAMAAQABAAAAAAANAAEAAQACAAEAAAANAAIAAQABAAAAAAANAAMAAQABAAAAAAAIAAEAAQADAAEAABAIAAIAAQABAAAAAAAIAAMAAQABAAAAAAAPAAYAAQADAAEAABAPAAcAAQABAAAAAAAQAAYAAQACAAEAAAAQAAcAAQABAAAAAAARAAYAAQACAAEAAAARAAcAAQABAAAAAAASAAYAAQADAAEAAAASAAcAAQABAAAAAAAPAAgAAQABAAAAAAAQAAgAAQABAAAAAAARAAgAAQABAAAAAAASAAgAAQABAAAAAAAIAAsAAQAAAAEAAAAJAAsAAQABAAEAAAAKAAsAAQABAAEAAAALAAsAAQABAAEAAAAMAAsAAQABAAEAAAANAAsAAQABAAEAAAAOAAsAAQABAAEAAAAPAAsAAQABAAEAAAAQAAsAAQABAAEAAAARAAsAAQABAAEAABASAAsAAQAAAAEAABA=")
+tile_set = ExtResource("2_fplu4")
+
+[node name="Collision" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_qjt84")
+
+[node name="Props" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAOAAMAAAACAAMAAAA=")
+tile_set = ExtResource("4_kakio")
+
+[node name="Fade" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAATAAkAAgAAAAEAAAATAAgAAgAAAAEAAAATAAcAAgAAAAEAAAATAAYAAgAAAAEAAAATAAUAAgAAAAEAAAATAAoAAgAAAAEAAAATAAAAAgAAAAEAAAATAAEAAgAAAAEAAAATAAIAAgAAAAEAAAATAAMAAgAAAAEAAAATAAQAAgAAAAEAAAATAAsAAgAAAAEAAAATAAwAAgAAAAEAAAATAA0AAgAAAAEAAAA=")
+tile_set = ExtResource("4_0ytxc")
+
+[node name="Barrier" parent="." instance=ExtResource("6_fvdgr")]
+position = Vector2(960, 640)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(736, 296)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(31, -6)
+scale = Vector2(2, 2)
+texture = ExtResource("10_kakio")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_jnrrn")
+
+[node name="Player" parent="." instance=ExtResource("12_f2eki")]
+position = Vector2(736, 304)
+
+[node name="Crowbar" parent="." instance=ExtResource("15_uvpqb")]
+position = Vector2(694, 503)
+
+[node name="TestTube" parent="." instance=ExtResource("9_by1n0")]
+visible = false
+position = Vector2(736, 296)
+
+[node name="TestTube2" parent="." instance=ExtResource("9_by1n0")]
+position = Vector2(680, 280)
+
+[node name="TestTube3" parent="." instance=ExtResource("9_by1n0")]
+position = Vector2(792, 280)

@@ -1,0 +1,103 @@
+[gd_scene load_steps=15 format=4 uid="uid://bksrss727f2re"]
+
+[ext_resource type="Script" uid="uid://dhvh1xw4kyij6" path="res://Rooms/Room.gd" id="1_lmtea"]
+[ext_resource type="TileSet" uid="uid://b1buijj26fham" path="res://Tiles/tiles2.tres" id="2_kbvc0"]
+[ext_resource type="Texture2D" uid="uid://b2hpyl3ejof0c" path="res://Assets/Images/collision.png" id="3_km1ha"]
+[ext_resource type="TileSet" uid="uid://bh203btlbyh8l" path="res://Tiles/fade.tres" id="4_1lhd0"]
+[ext_resource type="TileSet" uid="uid://cdg07845w3ayp" path="res://Tiles/water.tres" id="5_4sdr2"]
+[ext_resource type="TileSet" uid="uid://c3753iwn624bx" path="res://Tiles/props.tres" id="6_txw5x"]
+[ext_resource type="PackedScene" uid="uid://dysn6j2idxheh" path="res://Tiles/Exits/Barrier/Barrier.tscn" id="7_riex1"]
+[ext_resource type="PackedScene" uid="uid://dkvcqh08ahr5s" path="res://Entities/Player/Player.tscn" id="8_ycyps"]
+[ext_resource type="Script" uid="uid://d1s1s22jve15h" path="res://Entities/EnemyGroups.gd" id="9_pkc3i"]
+[ext_resource type="PackedScene" uid="uid://dy1nkec264us3" path="res://Entities/Enemies/Fish/Fish.tscn" id="10_vvtsp"]
+[ext_resource type="PackedScene" uid="uid://c5hxf41q2a56l" path="res://Entities/Enemies/Spearfish/Spearfish.tscn" id="11_orjby"]
+[ext_resource type="PackedScene" uid="uid://biw8xi7imksby" path="res://Entities/Enemies/Butterfly/Butterfly.tscn" id="13_k1awk"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mi7ia"]
+texture = ExtResource("3_km1ha")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/z_index = 11
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_qjt84"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 9
+physics_layer_0/collision_mask = 9
+sources/0 = SubResource("TileSetAtlasSource_mi7ia")
+
+[node name="Room" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_lmtea")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD7/wQAAQAAAAAAAAD7/wUAAQAAAAAAAAD7/wYAAQAAAAAAAAD7/wcAAQAAAAAAAAD7/wgAAQAAAAAAAAD8/wQAAQAAAAAAAAD8/wUAAQAAAAAAAAD8/wYAAQAAAAAAAAD8/wcAAQAAAAAAAAD8/wgAAQAAAAAAAAD9/wQAAQAAAAAAAAD9/wUAAQAAAAAAAAD9/wYAAQAAAAAAAAD9/wcAAQAAAAAAAAD9/wgAAQAAAAAAAAD+/wQAAQAAAAAAAAD+/wUAAQAAAAAAAAD+/wYAAQAAAAAAAAD+/wcAAQAAAAAAAAD+/wgAAQAAAAAAAAD//wQAAQAAAAAAAAD//wUAAQAAAAAAAAD//wYAAQAAAAAAAAD//wcAAQAAAAAAAAD//wgAAQAAAAAAAAD3/wgAAQAAAAAAAAD4/wgAAQAAAAAAAAD5/wgAAQAAAAAAAAD6/wgAAQAAAAAAAAD3/wcAAQAAAAAAAAD4/wcAAQAAAAAAAAD5/wcAAQAAAAAAAAD6/wcAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAYAAQAAAAAAAAAAAAcAAQAAAAAAAAAAAAgAAQAAAAAAAAD7/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD//wMAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAABAAUAAQAAAAAAAAABAAYAAQAAAAAAAAABAAcAAQAAAAAAAAABAAgAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAACAAUAAQAAAAAAAAACAAYAAQAAAAAAAAACAAcAAQAAAAAAAAACAAgAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAADAAUAAQAAAAAAAAADAAYAAQAAAAAAAAADAAcAAQAAAAAAAAADAAgAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAYAAQAAAAAAAAAEAAcAAQAAAAAAAAAEAAgAAQAAAAAAAAD7/wkAAQAAAAAAAAD8/wkAAQAAAAAAAAD9/wkAAQAAAAAAAAD+/wkAAQAAAAAAAAD//wkAAQAAAAAAAAAAAAkAAQAAAAAAAAABAAkAAQAAAAAAAAACAAkAAQAAAAAAAAADAAkAAQAAAAAAAAAEAAkAAQAAAAAAAAD7/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAHAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAA=")
+tile_set = ExtResource("2_kbvc0")
+
+[node name="Wall" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD3/wQAAQADAAEAABD3/wUAAQABAAAAAAD4/wQAAQACAAEAAAD4/wUAAQABAAAAAAD5/wQAAQACAAEAAAD5/wUAAQABAAAAAAD6/wQAAQADAAEAAAD6/wUAAQABAAAAAAD3/wYAAQABAAAAAAD3/wkAAQAAAAEAAAD4/wYAAQABAAAAAAD4/wkAAQABAAEAAAD5/wYAAQABAAAAAAD5/wkAAQABAAEAAAD6/wYAAQABAAAAAAD6/wkAAQABAAEAAAD7/woAAQAAAAEAAAD8/woAAQABAAEAAAD9/woAAQABAAEAAAD+/woAAQABAAEAAAD//woAAQABAAEAAAAAAAoAAQABAAEAAAABAAoAAQABAAEAAAACAAoAAQABAAEAABADAAoAAQABAAEAAAAEAAoAAQAAAAEAABD7/wAAAQABAAAAAAD7/wEAAQABAAAAAAD8/wAAAQABAAAAAAD8/wEAAQABAAAAAAD9/wAAAQABAAAAAAD9/wEAAQABAAAAAAD+/wAAAQABAAAAAAD+/wEAAQABAAAAAAD//wAAAQABAAAAAAD//wEAAQABAAAAAAAAAAAAAQABAAAAAAAAAAEAAQABAAAAAAABAAAAAQABAAAAAAABAAEAAQABAAAAAAACAAAAAQABAAAAAAACAAEAAQABAAAAAAADAAAAAQABAAAAAAADAAEAAQABAAAAAAAEAAAAAQABAAAAAAAEAAEAAQABAAAAAAD7////AQADAAEAABD8////AQACAAEAAAD9////AQACAAEAAAD+////AQACAAEAAAD/////AQACAAEAAAAAAP//AQACAAEAAAABAP//AQACAAEAAAACAP//AQACAAEAAAADAP//AQACAAEAAAAEAP//AQACAAEAAAAFAAAAAQABAAAAAAAFAAEAAQABAAAAAAAGAAAAAQABAAAAAAAGAAEAAQABAAAAAAAHAAAAAQABAAAAAAAHAAEAAQABAAAAAAAIAAAAAQABAAAAAAAIAAEAAQABAAAAAAAFAP//AQACAAEAAAAFAAQAAQABAAEAAAAGAP//AQACAAEAAAAGAAQAAQABAAEAAAAHAP//AQACAAEAAAAHAAQAAQABAAEAABAIAP//AQADAAEAAAAIAAQAAQAAAAEAABA=")
+tile_set = ExtResource("2_kbvc0")
+
+[node name="Collision" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD6/wMAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAD6/wIAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAUAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_qjt84")
+
+[node name="Fade" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD2/w0AAgAAAAAAAAD2/wwAAgAAAAAAAAD2/wsAAgAAAAAAAAD2/woAAgAAAAAAAAD2/wkAAgAAAAAAAAD2/wgAAgAAAAAAAAD2/wcAAgAAAAAAAAD2/wYAAgAAAAAAAAD2/wUAAgAAAAAAAAD2/wQAAgAAAAAAAAD2/wMAAgAAAAAAAAD2/wIAAgAAAAAAAAD2/wEAAgAAAAAAAAD2/wAAAgAAAAAAAAD2/w4AAgAAAAAAAAD2//7/AgAAAAAAAAD2////AgAAAAAAAAD2//3/AgAAAAAAAAAJAP3/AgAAAAEAAAAJAP7/AgAAAAEAAAAJAP//AgAAAAEAAAAJAAAAAgAAAAEAAAAJAAEAAgAAAAEAAAAJAAIAAgAAAAEAAAAJAAMAAgAAAAEAAAAJAAQAAgAAAAEAAAAJAAUAAgAAAAEAAAAJAAYAAgAAAAEAAAAJAAcAAgAAAAEAAAAJAAgAAgAAAAEAAAAJAAkAAgAAAAEAAAAJAAoAAgAAAAEAAAAJAAsAAgAAAAEAAAAJAAwAAgAAAAEAAAAJAA0AAgAAAAEAAAAJAA4AAgAAAAEAAAA=")
+tile_set = ExtResource("4_1lhd0")
+
+[node name="Water" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAUAAQAAAAAAAAAAAAYAAQAAAAAAAAD//wUAAQAAAAAAAAD//wYAAQAAAAAAAAD7/wUAAQAAAAAAAAD7/wYAAQAAAAAAAAD8/wUAAQAAAAAAAAD8/wYAAQAAAAAAAAD9/wUAAQAAAAAAAAD9/wYAAQAAAAAAAAD+/wUAAQAAAAAAAAD+/wYAAQAAAAAAAAABAAUAAQAAAAAAAAABAAYAAQAAAAAAAAACAAUAAQAAAAAAAAACAAYAAQAAAAAAAAADAAUAAQAAAAAAAAADAAYAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAYAAQAAAAAAAAA=")
+tile_set = ExtResource("5_4sdr2")
+
+[node name="Props" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD9/wIAAAAAAAAAAAABAAMAAAAAAAAAAFADAAgAAAAAAAAAADD8/wgAAAAAAAAAAAD8/wUAAAAAAAgAAAABAAYAAAAAAAgAAGD+/wcAAAAAAAAAAFACAAYAAAAAAAgAAAD8/wEAAAABAAIAAAD//wEAAAABAAIAAAACAAEAAAABAAIAAAAAAAAAAAACAAIAAAADAAAAAAACAAIAAAD9/wAAAAACAAIAAAA=")
+tile_set = ExtResource("6_txw5x")
+
+[node name="Barrier" parent="." instance=ExtResource("7_riex1")]
+position = Vector2(320, 192)
+
+[node name="Barrier2" parent="." instance=ExtResource("7_riex1")]
+position = Vector2(-320, 512)
+scale = Vector2(-1, 1)
+
+[node name="Player" parent="." instance=ExtResource("8_ycyps")]
+position = Vector2(-288, 512)
+
+[node name="EnemyGroups" type="Node2D" parent="." node_paths=PackedStringArray("forced_group")]
+script = ExtResource("9_pkc3i")
+forced_group = NodePath("Group1")
+
+[node name="Group1" type="Node2D" parent="EnemyGroups"]
+
+[node name="Fish" parent="EnemyGroups/Group1" instance=ExtResource("10_vvtsp")]
+position = Vector2(67, 297)
+
+[node name="Spearfish" parent="EnemyGroups/Group1" instance=ExtResource("11_orjby")]
+position = Vector2(214, 540)
+
+[node name="Group2" type="Node2D" parent="EnemyGroups"]
+
+[node name="Spearfish" parent="EnemyGroups/Group2" instance=ExtResource("11_orjby")]
+position = Vector2(-227, 266)
+
+[node name="Butterfly" parent="EnemyGroups/Group2" instance=ExtResource("13_k1awk")]
+position = Vector2(-41, 383)
+
+[node name="Group3" type="Node2D" parent="EnemyGroups"]
+
+[node name="Butterfly" parent="EnemyGroups/Group3" instance=ExtResource("13_k1awk")]
+position = Vector2(-36, 386)
+
+[node name="Fish" parent="EnemyGroups/Group3" instance=ExtResource("10_vvtsp")]
+position = Vector2(-233, 279)

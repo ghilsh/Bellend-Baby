@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://c16ak8jfgnkey"]
+
+[ext_resource type="Script" uid="uid://dhtv6r00r7wae" path="res://UI/TransitionScreen.gd" id="1_5gji3"]
+
+[node name="TransitionScreen" type="CanvasLayer"]
+layer = 128
+script = ExtResource("1_5gji3")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0)

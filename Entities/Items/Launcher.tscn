@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3 uid="uid://b7v7ynstalhpt"]
+
+[ext_resource type="PackedScene" uid="uid://dkce3fg4tnlhy" path="res://Entities/Items/Item.tscn" id="1_oegrb"]
+[ext_resource type="Script" uid="uid://ch61vywqm2gxc" path="res://Entities/Items/Launcher.gd" id="2_gssyp"]
+[ext_resource type="Texture2D" uid="uid://bluxilrayidbe" path="res://Assets/Images/launcher.png" id="2_vqkge"]
+[ext_resource type="PackedScene" uid="uid://b4oq3eddpgpt1" path="res://Entities/Items/Ammo/Bomb.tscn" id="3_gssyp"]
+
+[node name="Launcher" instance=ExtResource("1_oegrb")]
+script = ExtResource("2_gssyp")
+type = 1
+ammo_scene = ExtResource("3_gssyp")
+max_durability = 3.0
+damage = 5.0
+launch_mag = 1000.0
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_vqkge")

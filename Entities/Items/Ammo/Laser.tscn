@@ -1,0 +1,16 @@
+[gd_scene load_steps=5 format=3 uid="uid://yvucnod4fh42"]
+
+[ext_resource type="PackedScene" uid="uid://cnagg8o3dk651" path="res://Entities/Items/Ammo/Ammo.tscn" id="1_j554t"]
+[ext_resource type="Script" uid="uid://g4tblhomabsg" path="res://Entities/Items/Ammo/Laser.gd" id="2_om0h4"]
+[ext_resource type="Texture2D" uid="uid://bgfkhmxi6epyu" path="res://Assets/Images/laser.png" id="2_ta5oq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_om0h4"]
+
+[node name="Ammo" instance=ExtResource("1_j554t")]
+script = ExtResource("2_om0h4")
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_ta5oq")
+
+[node name="CollisionShape2D" parent="CollisionArea" index="0"]
+shape = SubResource("CircleShape2D_om0h4")

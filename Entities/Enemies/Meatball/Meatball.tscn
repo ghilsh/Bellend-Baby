@@ -1,0 +1,200 @@
+[gd_scene load_steps=10 format=3 uid="uid://dtmr1dhh3i8by"]
+
+[ext_resource type="PackedScene" uid="uid://chvpi6mjg1sm2" path="res://Entities/Enemies/Enemy.tscn" id="1_vlxrt"]
+[ext_resource type="Script" uid="uid://c5brdvy8wap5o" path="res://Entities/Enemies/Meatball/Meatball.gd" id="2_n8vkb"]
+[ext_resource type="Texture2D" uid="uid://bgk2hlkrp7sey" path="res://Assets/Images/meatball.png" id="2_v4eem"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n8vkb"]
+size = Vector2(32, 10)
+
+[sub_resource type="Animation" id="Animation_m2h6d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -79)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shadow:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_n8vkb"]
+resource_name = "change_state"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -79), Vector2(0, -67), Vector2(0, -83), Vector2(0, -79)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.5, 1.7), Vector2(1.9, 2.1), Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_de854"]
+resource_name = "death"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -79), Vector2(0, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(4, 0.013)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shadow:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(5, 2), Vector2(5.5, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_t01f4"]
+resource_name = "walking"
+length = 0.7
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1.5),
+"update": 0,
+"values": [Vector2(0, -79), Vector2(0, -69.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1.5),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.35, 1.759)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_de854"]
+_data = {
+&"RESET": SubResource("Animation_m2h6d"),
+&"change_state": SubResource("Animation_n8vkb"),
+&"death": SubResource("Animation_de854"),
+&"walking": SubResource("Animation_t01f4")
+}
+
+[node name="Meatball" instance=ExtResource("1_vlxrt")]
+script = ExtResource("2_n8vkb")
+max_hp = 6.0
+sprite_index = Dictionary[StringName, int]({
+&"alert": 1,
+&"bump": 4,
+&"hurt": 4,
+&"idle": 0,
+&"lunge": 2
+})
+knockback_mult = 4.0
+
+[node name="Shadow" parent="." index="0"]
+position = Vector2(0, -5)
+scale = Vector2(5, 2)
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -79)
+texture = ExtResource("2_v4eem")
+hframes = 6
+
+[node name="HealthBar" parent="." index="2"]
+offset_top = -99.0
+offset_bottom = -96.0
+
+[node name="CollisionShape2D" parent="." index="3"]
+visible = false
+
+[node name="CollisionShape2D" parent="HurtBox" index="0"]
+position = Vector2(0, -17)
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." index="5"]
+visible = false
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_n8vkb")
+target_position = Vector2(73, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="6"]
+libraries = {
+&"": SubResource("AnimationLibrary_de854")
+}
+
+[node name="RayCast2D" parent="." index="8"]
+target_position = Vector2(1500, 0)

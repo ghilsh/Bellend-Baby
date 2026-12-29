@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://o7f474fk0t2e"]
+
+[ext_resource type="PackedScene" uid="uid://cnagg8o3dk651" path="res://Entities/Items/Ammo/Ammo.tscn" id="1_0r0ae"]
+[ext_resource type="Texture2D" uid="uid://njr2hsh25lov" path="res://Assets/Images/rocket.png" id="2_8qhwk"]
+[ext_resource type="Script" uid="uid://bueqccrsk7xoo" path="res://Entities/Items/Ammo/Rocket.gd" id="2_vtmls"]
+
+[node name="Ammo" instance=ExtResource("1_0r0ae")]
+script = ExtResource("2_vtmls")
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_8qhwk")

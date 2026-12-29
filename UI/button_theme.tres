@@ -1,0 +1,29 @@
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://c35e830nsm7yj"]
+
+[ext_resource type="FontFile" uid="uid://6c8b2kkn2x1q" path="res://Assets/Fonts/PixeloidSans-nR3g1.ttf" id="1_cdwdg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mcgnk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cdwdg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0rhh7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0ikad"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2fjox"]
+
+[resource]
+default_font = ExtResource("1_cdwdg")
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.87451, 0.87451, 0.87451, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(0.93005, 0.95, 0.551, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/constants/outline_size = 16
+Button/font_sizes/font_size = 60
+Button/styles/disabled = SubResource("StyleBoxEmpty_mcgnk")
+Button/styles/focus = SubResource("StyleBoxEmpty_cdwdg")
+Button/styles/hover = SubResource("StyleBoxEmpty_0rhh7")
+Button/styles/normal = SubResource("StyleBoxEmpty_0ikad")
+Button/styles/pressed = SubResource("StyleBoxEmpty_2fjox")

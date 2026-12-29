@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://d0osrtxdhxae3"]
+
+[ext_resource type="PackedScene" uid="uid://cnagg8o3dk651" path="res://Entities/Items/Ammo/Ammo.tscn" id="1_uhh5l"]
+[ext_resource type="Script" uid="uid://bfa3wl11s8py8" path="res://Entities/Enemies/Spitter/Spit.gd" id="2_unonu"]
+[ext_resource type="Texture2D" uid="uid://rwumb06nh32b" path="res://Assets/Images/spit.png" id="3_hyn7g"]
+
+[node name="Spit" instance=ExtResource("1_uhh5l")]
+script = ExtResource("2_unonu")
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("3_hyn7g")

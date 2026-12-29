@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://5w2mst7v0amq"]
+
+[ext_resource type="PackedScene" uid="uid://dkce3fg4tnlhy" path="res://Entities/Items/Item.tscn" id="1_lot33"]
+[ext_resource type="PackedScene" uid="uid://yvucnod4fh42" path="res://Entities/Items/Ammo/Laser.tscn" id="2_r1va4"]
+[ext_resource type="Texture2D" uid="uid://d2td2uibyksvi" path="res://Assets/Images/laser_gun.png" id="2_yu8fn"]
+
+[node name="LaserGun" instance=ExtResource("1_lot33")]
+type = 1
+ammo_scene = ExtResource("2_r1va4")
+max_durability = 10.0
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_yu8fn")

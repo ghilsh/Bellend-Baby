@@ -1,0 +1,64 @@
+[gd_scene load_steps=9 format=3 uid="uid://d0hloidonln1y"]
+
+[ext_resource type="Script" uid="uid://bk72rmihi3vvl" path="res://Entities/Explosion.gd" id="1_1lfxl"]
+
+[sub_resource type="Curve" id="Curve_kiywo"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.258427), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_1lfxl"]
+offsets = PackedFloat32Array(0, 0.626667, 1)
+colors = PackedColorArray(1, 0.65098, 0, 1, 0.901961, 0.301961, 0, 1, 0.9, 0.3, 0, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kiywo"]
+radius = 65.0
+
+[sub_resource type="Animation" id="Animation_5gspt"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_1lfxl"]
+resource_name = "expand"
+step = 0.1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5npnw"]
+_data = {
+&"RESET": SubResource("Animation_5gspt"),
+&"expand": SubResource("Animation_1lfxl")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1lfxl"]
+radius = 60.0
+
+[node name="Explosion" type="Area2D"]
+script = ExtResource("1_1lfxl")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 60
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 200.0
+scale_amount_min = 15.0
+scale_amount_max = 20.0
+scale_amount_curve = SubResource("Curve_kiywo")
+color_ramp = SubResource("Gradient_1lfxl")
+hue_variation_max = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_kiywo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_5npnw")
+}
+
+[node name="PlayerRange" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerRange"]
+shape = SubResource("CircleShape2D_1lfxl")
+debug_color = Color(0.569228, 0.390049, 1, 0.42)

@@ -1,0 +1,154 @@
+[gd_scene load_steps=13 format=3 uid="uid://ddp02c8qn46ma"]
+
+[ext_resource type="Script" uid="uid://ts2av4wkf2bw" path="res://Entities/TNT/TNT.gd" id="1_ke4qg"]
+[ext_resource type="Texture2D" uid="uid://clq3mxknwgkfl" path="res://Assets/Images/shadow.png" id="1_njhiy"]
+[ext_resource type="Texture2D" uid="uid://dxuc54ltndnng" path="res://Assets/Images/tnt.png" id="2_ke4qg"]
+[ext_resource type="AudioStream" uid="uid://e6u564x7e1hs" path="res://Assets/Sounds/ticking.ogg" id="4_ws6d1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ws6d1"]
+size = Vector2(58, 26)
+
+[sub_resource type="Animation" id="Animation_ke4qg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -35)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_njhiy"]
+resource_name = "exploding"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(0.5, 2, 0.5, 2),
+"update": 0,
+"values": [Vector2(0, -35), Vector2(0, -30.5025), Vector2(0, -35), Vector2(0, -36.2475)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(0.5, 2, 0.5, 2),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.25, 1.743), Vector2(2, 2), Vector2(1.7, 2.10014)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ws6d1"]
+_data = {
+&"RESET": SubResource("Animation_ke4qg"),
+&"exploding": SubResource("Animation_njhiy")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ke4qg"]
+radius = 44.1022
+
+[sub_resource type="Animation" id="Animation_0ncmk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ticking:pitch_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_ws6d1"]
+resource_name = "new_animation"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ticking:pitch_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 1.5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_27cvu"]
+_data = {
+&"RESET": SubResource("Animation_0ncmk"),
+&"new_animation": SubResource("Animation_ws6d1")
+}
+
+[node name="TNT" type="CharacterBody2D"]
+script = ExtResource("1_ke4qg")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, -7)
+scale = Vector2(3, 2)
+texture = ExtResource("1_njhiy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -35)
+scale = Vector2(2, 2)
+texture = ExtResource("2_ke4qg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_ws6d1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ws6d1")
+}
+speed_scale = 1.5
+
+[node name="CollisionArea" type="Area2D" parent="."]
+visible = false
+position = Vector2(0, -30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionArea"]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_ke4qg")
+debug_color = Color(0.361666, 0, 0.7, 0.419608)
+
+[node name="Ticking" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_ws6d1")
+volume_db = 10.0
+bus = &"sfx"
+
+[node name="PitchManipulator" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_27cvu")
+}

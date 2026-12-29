@@ -1,0 +1,84 @@
+[gd_scene load_steps=14 format=4 uid="uid://ct4dpmiupsmc4"]
+
+[ext_resource type="Script" uid="uid://dhvh1xw4kyij6" path="res://Rooms/Room.gd" id="1_qhopq"]
+[ext_resource type="TileSet" uid="uid://b1buijj26fham" path="res://Tiles/tiles2.tres" id="2_cbow7"]
+[ext_resource type="TileSet" uid="uid://bh203btlbyh8l" path="res://Tiles/fade.tres" id="3_tnqy2"]
+[ext_resource type="Texture2D" uid="uid://b2hpyl3ejof0c" path="res://Assets/Images/collision.png" id="4_pcjst"]
+[ext_resource type="TileSet" uid="uid://cdg07845w3ayp" path="res://Tiles/water.tres" id="5_3evcg"]
+[ext_resource type="TileSet" uid="uid://c3753iwn624bx" path="res://Tiles/props.tres" id="5_fto12"]
+[ext_resource type="PackedScene" uid="uid://dysn6j2idxheh" path="res://Tiles/Exits/Barrier/Barrier.tscn" id="6_0e1sy"]
+[ext_resource type="PackedScene" uid="uid://dkvcqh08ahr5s" path="res://Entities/Player/Player.tscn" id="7_kcaq0"]
+[ext_resource type="PackedScene" uid="uid://nv7trcdqwqh1" path="res://Tiles/Exits/Elevator/Elevator.tscn" id="8_1epdk"]
+[ext_resource type="PackedScene" uid="uid://bfogy1yhgnmsc" path="res://Entities/Food/Food.tscn" id="9_qor5b"]
+[ext_resource type="Texture2D" uid="uid://bapjorusgdnbp" path="res://Assets/Images/floor_number.png" id="11_tkdjh"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mi7ia"]
+texture = ExtResource("4_pcjst")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/z_index = 11
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_qjt84"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 9
+physics_layer_0/collision_mask = 9
+sources/0 = SubResource("TileSetAtlasSource_mi7ia")
+
+[node name="Room" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_qhopq")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAEAAQAAQAAAAAAAAAEAAUAAQAAAAAAAAAFAAQAAQAAAAAAAAAFAAUAAQAAAAAAAAAGAAQAAQAAAAAAAAAGAAUAAQAAAAAAAAAHAAQAAQAAAAAAAAAHAAUAAQAAAAAAAAAIAAQAAQAAAAAAAAAIAAUAAQAAAAAAAAAJAAQAAQAAAAAAAAAJAAUAAQAAAAAAAAAKAAQAAQAAAAAAAAAKAAUAAQAAAAAAAAALAAQAAQAAAAAAAAALAAUAAQAAAAAAAAAMAAQAAQAAAAAAAAAMAAUAAQAAAAAAAAANAAQAAQAAAAAAAAANAAUAAQAAAAAAAAAOAAQAAQAAAAAAAAAOAAUAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAAUAAQAAAAAAAAABAAQAAQAAAAAAAAABAAUAAQAAAAAAAAACAAQAAQAAAAAAAAACAAUAAQAAAAAAAAADAAQAAQAAAAAAAAADAAUAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAMAAQAAAAAAAAAIAAIAAQAAAAAAAAAIAAMAAQAAAAAAAAAJAAIAAQAAAAAAAAAJAAMAAQAAAAAAAAAKAAIAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAIAAQAAAAAAAAALAAMAAQAAAAAAAAAMAAIAAQAAAAAAAAAMAAMAAQAAAAAAAAANAAIAAQAAAAAAAAANAAMAAQAAAAAAAAAOAAIAAQAAAAAAAAAOAAMAAQAAAAAAAAA=")
+tile_set = ExtResource("2_cbow7")
+
+[node name="Wall" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAEAAQADAAEAABAAAAIAAQABAAAAAAAAAAMAAQABAAAAAAABAAEAAQACAAEAAAABAAIAAQABAAAAAAABAAMAAQABAAAAAAACAAEAAQACAAEAAAACAAIAAQABAAAAAAACAAMAAQABAAAAAAADAAEAAQADAAEAAAADAAIAAQABAAAAAAADAAMAAQABAAAAAAALAAYAAQABAAEAAAAMAAYAAQABAAEAAAANAAYAAQABAAEAABAOAAYAAQAAAAEAABAEAAYAAQABAAEAAAAFAAYAAQABAAEAAAAGAAYAAQABAAEAAAAAAAYAAQAAAAEAAAABAAYAAQABAAEAAAACAAYAAQABAAEAAAADAAYAAQABAAEAAAAJAAYAAQABAAEAAAAKAAYAAQABAAEAAAAHAAYAAQABAAEAAAAIAAYAAQABAAEAAAAEAAEAAQABAAAAAAAFAAEAAQABAAAAAAAGAAEAAQABAAAAAAAHAAEAAQABAAAAAAAIAAEAAQABAAAAAAAJAAEAAQABAAAAAAAKAAEAAQABAAAAAAALAAEAAQABAAAAAAAMAAEAAQABAAAAAAANAAEAAQABAAAAAAAOAAEAAQABAAAAAAAFAAAAAQABAAAAAAAGAAAAAQABAAAAAAAHAAAAAQABAAAAAAAIAAAAAQABAAAAAAAJAAAAAQABAAAAAAAKAAAAAQABAAAAAAALAAAAAQABAAAAAAAMAAAAAQABAAAAAAANAAAAAQABAAAAAAAOAAAAAQABAAAAAAAEAAAAAQABAAAAAAAEAP//AQABAAAAAAAFAP//AQABAAAAAAAGAP//AQABAAAAAAAHAP//AQABAAAAAAAIAP//AQABAAAAAAAJAP//AQABAAAAAAAKAP//AQABAAAAAAALAP//AQABAAAAAAAMAP//AQABAAAAAAANAP//AQABAAAAAAAOAP//AQABAAAAAAAEAP7/AQADAAEAABAFAP7/AQACAAEAAAAGAP7/AQACAAEAAAAHAP7/AQACAAEAAAAIAP7/AQACAAEAAAAJAP7/AQACAAEAAAAKAP7/AQACAAEAAAALAP7/AQACAAEAAAAMAP7/AQACAAEAAAANAP7/AQACAAEAAAAOAP7/AQADAAEAAAA=")
+tile_set = ExtResource("2_cbow7")
+
+[node name="Fade" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD//wAAAgAAAAAAAAD//wEAAgAAAAAAAAD//wIAAgAAAAAAAAD//wMAAgAAAAAAAAD//wQAAgAAAAAAAAD//wUAAgAAAAAAAAD//wYAAgAAAAAAAAD//wcAAgAAAAAAAAA=")
+tile_set = ExtResource("3_tnqy2")
+
+[node name="Collision" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAAAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_qjt84")
+
+[node name="Water" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAMAAQAAAAAAAAALAAIAAQAAAAAAAAALAAMAAQAAAAAAAAALAAQAAQAAAAAAAAALAAUAAQAAAAAAAAAMAAIAAQAAAAAAAAAMAAMAAQAAAAAAAAAMAAQAAQAAAAAAAAAMAAUAAQAAAAAAAAANAAIAAQAAAAAAAAANAAMAAQAAAAAAAAANAAQAAQAAAAAAAAANAAUAAQAAAAAAAAAOAAIAAQAAAAAAAAAOAAMAAQAAAAAAAAAOAAQAAQAAAAAAAAAOAAUAAQAAAAAAAAA=")
+tile_set = ExtResource("5_3evcg")
+
+[node name="Props" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAMAAIAAAAAAAQAAAANAAQAAAAAAAgAAAAGAAIAAAAAAAgAAFAMAAUAAAAAAAgAAGAEAAMAAAAAAAgAADA=")
+tile_set = ExtResource("5_fto12")
+
+[node name="Food" parent="." instance=ExtResource("9_qor5b")]
+position = Vector2(608, 192)
+
+[node name="Barrier" parent="." instance=ExtResource("6_0e1sy")]
+position = Vector2(256, 320)
+scale = Vector2(-1, 1)
+
+[node name="Player" parent="." instance=ExtResource("7_kcaq0")]
+position = Vector2(291, 324)
+
+[node name="Elevator" parent="." instance=ExtResource("8_1epdk")]
+position = Vector2(608, 128)
+
+[node name="FloorNumber" type="Sprite2D" parent="."]
+position = Vector2(608, -12)
+scale = Vector2(2, 2)
+texture = ExtResource("11_tkdjh")
+hframes = 3
+frame = 1

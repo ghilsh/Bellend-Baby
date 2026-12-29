@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3 uid="uid://dv25384rat7h0"]
+
+[ext_resource type="Script" uid="uid://bpmfwagrwni4s" path="res://UI/InventorySlot.gd" id="1_inuco"]
+[ext_resource type="Texture2D" uid="uid://do527t655uan3" path="res://Assets/Images/item_slot.png" id="2_7pgat"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_73eiw"]
+bg_color = Color(0.129558, 0.129559, 0.129558, 1)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+shadow_color = Color(0, 0, 0, 0.27451)
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inuco"]
+bg_color = Color(0.288577, 0.496797, 1, 1)
+
+[node name="InventorySlot" type="Node2D"]
+script = ExtResource("1_inuco")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+offset_left = -32.0
+offset_top = -32.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_7pgat")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="DurabilityBar" type="ProgressBar" parent="."]
+offset_left = -25.0
+offset_top = 23.0
+offset_right = 25.0
+offset_bottom = 26.0
+theme_override_styles/background = SubResource("StyleBoxFlat_73eiw")
+theme_override_styles/fill = SubResource("StyleBoxFlat_inuco")
+value = 60.0
+show_percentage = false

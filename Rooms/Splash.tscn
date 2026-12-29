@@ -1,0 +1,85 @@
+[gd_scene load_steps=6 format=3 uid="uid://dilx7nsejm3sc"]
+
+[ext_resource type="Script" uid="uid://m0pxi101o7wu" path="res://Rooms/Splash.gd" id="1_jgx0v"]
+[ext_resource type="Texture2D" uid="uid://d082auv157shq" path="res://Assets/Images/splash.png" id="1_tfpil"]
+
+[sub_resource type="Animation" id="Animation_mj4t0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpritePivot:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.25, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpritePivot:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jgx0v"]
+resource_name = "splash"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpritePivot:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1.833), Vector2(1.5, 1.5), Vector2(2, 0.945)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpritePivot:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y4nr2"]
+_data = {
+&"RESET": SubResource("Animation_mj4t0"),
+&"splash": SubResource("Animation_jgx0v")
+}
+
+[node name="Splash" type="Node2D"]
+script = ExtResource("1_jgx0v")
+
+[node name="SpritePivot" type="Node2D" parent="."]
+position = Vector2(0, 14)
+scale = Vector2(0.25, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="SpritePivot"]
+modulate = Color(0.56467, 0.272235, 0.281899, 1)
+position = Vector2(0, -36)
+scale = Vector2(2, 2)
+texture = ExtResource("1_tfpil")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_y4nr2")
+}
+autoplay = "splash"

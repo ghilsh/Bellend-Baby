@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddv15inymahof"]
+
+[ext_resource type="PackedScene" uid="uid://dkce3fg4tnlhy" path="res://Entities/Items/Item.tscn" id="1_yvst4"]
+[ext_resource type="Texture2D" uid="uid://sagga4ndpoim" path="res://Assets/Images/axe.png" id="2_5wqvf"]
+[ext_resource type="Script" uid="uid://c7jkotl3lticw" path="res://Entities/Items/Axe.gd" id="2_q0nr0"]
+
+[node name="Axe" instance=ExtResource("1_yvst4")]
+script = ExtResource("2_q0nr0")
+type = 2
+max_durability = 25.0
+player_knockback = 1000.0
+damage = 3.5
+launch_mag = 200.0
+held_distance = 40.0
+contact_shake = 80.0
+contact_zoom = true
+
+[node name="Shadow" parent="." index="0"]
+position = Vector2(0, 0.124248)
+scale = Vector2(2.2, 1)
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -10)
+rotation = -1.5708
+texture = ExtResource("2_5wqvf")

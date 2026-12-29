@@ -1,0 +1,523 @@
+[gd_scene load_steps=23 format=3 uid="uid://cb6088o300fvq"]
+
+[ext_resource type="Script" uid="uid://dhgpnnq0p77sv" path="res://UI/Pause.gd" id="1_h74dl"]
+[ext_resource type="Theme" uid="uid://c35e830nsm7yj" path="res://UI/button_theme.tres" id="2_dsdkx"]
+[ext_resource type="Texture2D" uid="uid://bpdv5kqfhi32a" path="res://Assets/Images/baby_full.png" id="2_vtu0c"]
+[ext_resource type="Texture2D" uid="uid://bfu8pr3hpf4w8" path="res://Assets/Images/paused.png" id="3_ux2fn"]
+[ext_resource type="AudioStream" uid="uid://c2aco7ltaqn1y" path="res://Assets/Sounds/snore.ogg" id="5_y8g20"]
+[ext_resource type="AudioStream" uid="uid://d2ahdawhfpk4i" path="res://Assets/Sounds/Music/lullaby.ogg" id="6_ww0nq"]
+[ext_resource type="AudioStream" uid="uid://cnb1ppkf7ggt1" path="res://Assets/Sounds/player_ow.ogg" id="7_d85b8"]
+[ext_resource type="Script" uid="uid://rcffn0wyounw" path="res://Rooms/Options/FullscreenButton.gd" id="7_sln6w"]
+[ext_resource type="AudioStream" uid="uid://bka3ly7abfks4" path="res://Assets/Sounds/impact.ogg" id="8_nxs1w"]
+[ext_resource type="AudioStream" uid="uid://bqkn6g28oy3fg" path="res://Assets/Sounds/swish.ogg" id="9_8vpyk"]
+[ext_resource type="AudioStream" uid="uid://dd1kvrepxmsc4" path="res://Assets/Sounds/click.ogg" id="10_nxs1w"]
+[ext_resource type="AudioStream" uid="uid://dhfmmyemxeabq" path="res://Assets/Sounds/scratch.ogg" id="11_8vpyk"]
+[ext_resource type="Script" uid="uid://ds88s7tes87fq" path="res://UI/ZSpawner.gd" id="12_2sxps"]
+[ext_resource type="FontFile" uid="uid://6c8b2kkn2x1q" path="res://Assets/Fonts/PixeloidSans-nR3g1.ttf" id="13_rr48l"]
+[ext_resource type="Script" uid="uid://hcpul1a1g1w3" path="res://Rooms/Options/VolumeSlider.gd" id="14_sln6w"]
+[ext_resource type="Script" uid="uid://cjt062g5bwsyl" path="res://Rooms/Options/OptionsButton.gd" id="15_lc5u0"]
+
+[sub_resource type="Animation" id="Animation_y8g20"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(222, 726)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Snore:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Ow:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Impact:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../Swish:playing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_dsdkx"]
+resource_name = "sleep"
+length = 2.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 0.95)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Snore:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_ww0nq"]
+resource_name = "wake"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 0.8), Vector2(0.95, 1.05), Vector2(1, 1), Vector2(0.1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(222, 726), Vector2(222, 726), Vector2(222, 1250)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.261799, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Ow:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Impact:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Swish:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ww0nq"]
+_data = {
+&"RESET": SubResource("Animation_y8g20"),
+&"sleep": SubResource("Animation_dsdkx"),
+&"wake": SubResource("Animation_ww0nq")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_74tmv"]
+line_spacing = -20.0
+font = ExtResource("13_rr48l")
+font_size = 128
+shadow_size = 18
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_a2krg"]
+line_spacing = -20.0
+font = ExtResource("13_rr48l")
+font_size = 36
+shadow_size = 18
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Pause" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_h74dl")
+
+[node name="BG" type="ColorRect" parent="."]
+offset_left = -680.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.439216)
+
+[node name="ContinueButton" type="Button" parent="."]
+offset_left = 448.0
+offset_top = 280.0
+offset_right = 1024.0
+offset_bottom = 354.0
+theme = ExtResource("2_dsdkx")
+text = "Continue"
+alignment = 2
+
+[node name="RestartButton" type="Button" parent="."]
+offset_left = 448.0
+offset_top = 352.0
+offset_right = 1024.0
+offset_bottom = 426.0
+theme = ExtResource("2_dsdkx")
+text = "Restart"
+alignment = 2
+
+[node name="OptionsButton" type="Button" parent="."]
+offset_left = 448.0
+offset_top = 424.0
+offset_right = 1024.0
+offset_bottom = 498.0
+theme = ExtResource("2_dsdkx")
+text = "Options"
+alignment = 2
+
+[node name="TitleButton" type="Button" parent="."]
+offset_left = 440.0
+offset_top = 496.0
+offset_right = 1024.0
+offset_bottom = 570.0
+theme = ExtResource("2_dsdkx")
+text = "Back to Title"
+alignment = 2
+
+[node name="Baby" type="Node2D" parent="."]
+position = Vector2(222, 726)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Baby"]
+position = Vector2(0, -297)
+scale = Vector2(6, 6)
+texture = ExtResource("2_vtu0c")
+hframes = 7
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Baby"]
+libraries = {
+&"": SubResource("AnimationLibrary_ww0nq")
+}
+
+[node name="Header" type="Node2D" parent="."]
+position = Vector2(772, 320)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Header"]
+position = Vector2(1, -166)
+scale = Vector2(6, 6)
+texture = ExtResource("3_ux2fn")
+
+[node name="Options" type="Node2D" parent="."]
+position = Vector2(0, -24)
+
+[node name="Header" type="Label" parent="Options"]
+offset_left = -640.0
+offset_top = 56.0
+offset_right = -28.0
+offset_bottom = 213.0
+text = "OPTIONS"
+label_settings = SubResource("LabelSettings_74tmv")
+metadata/_edit_use_anchors_ = true
+
+[node name="MasterVolume" type="Label" parent="Options"]
+offset_left = -600.0
+offset_top = 208.0
+offset_right = -304.0
+offset_bottom = 252.0
+text = "Master Volume:"
+label_settings = SubResource("LabelSettings_a2krg")
+metadata/_edit_use_anchors_ = true
+
+[node name="MasterSlider" type="HSlider" parent="Options"]
+offset_left = -280.0
+offset_top = 216.0
+offset_right = -16.0
+offset_bottom = 248.0
+script = ExtResource("14_sln6w")
+bus_name = "Master"
+metadata/_edit_use_anchors_ = true
+
+[node name="MusicVolume" type="Label" parent="Options"]
+offset_left = -600.0
+offset_top = 264.0
+offset_right = -304.0
+offset_bottom = 308.0
+text = "Music Volume:"
+label_settings = SubResource("LabelSettings_a2krg")
+metadata/_edit_use_anchors_ = true
+
+[node name="MusicSlider" type="HSlider" parent="Options"]
+offset_left = -280.0
+offset_top = 272.0
+offset_right = -16.0
+offset_bottom = 304.0
+script = ExtResource("14_sln6w")
+bus_name = "music"
+metadata/_edit_use_anchors_ = true
+
+[node name="SoundsVolume" type="Label" parent="Options"]
+offset_left = -600.0
+offset_top = 320.0
+offset_right = -300.0
+offset_bottom = 364.0
+text = "Sounds Volume:"
+label_settings = SubResource("LabelSettings_a2krg")
+metadata/_edit_use_anchors_ = true
+
+[node name="SoundsSlider" type="HSlider" parent="Options"]
+offset_left = -280.0
+offset_top = 328.0
+offset_right = -16.0
+offset_bottom = 360.0
+script = ExtResource("14_sln6w")
+bus_name = "sfx"
+metadata/_edit_use_anchors_ = true
+
+[node name="FullscreenButton" type="Button" parent="Options"]
+offset_left = -600.0
+offset_top = 376.0
+offset_right = -40.0
+offset_bottom = 420.0
+theme = ExtResource("2_dsdkx")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 36
+text = "Fullscreen Toggle"
+alignment = 0
+script = ExtResource("7_sln6w")
+
+[node name="ShakeButton" type="Button" parent="Options"]
+offset_left = -600.0
+offset_top = 432.0
+offset_right = -40.0
+offset_bottom = 476.0
+theme = ExtResource("2_dsdkx")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 36
+text = "Screen Shake Toggle"
+alignment = 0
+script = ExtResource("15_lc5u0")
+base_text = &"Screen Shake: "
+variable_string = &"can_shake"
+
+[node name="TimerButton" type="Button" parent="Options"]
+offset_left = -600.0
+offset_top = 488.0
+offset_right = -40.0
+offset_bottom = 532.0
+theme = ExtResource("2_dsdkx")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 36
+text = "Show Timer Toggle"
+alignment = 0
+script = ExtResource("15_lc5u0")
+base_text = &"Show Timer: "
+variable_string = &"show_timer"
+
+[node name="HealthButton" type="Button" parent="Options"]
+offset_left = -600.0
+offset_top = 544.0
+offset_right = -40.0
+offset_bottom = 588.0
+theme = ExtResource("2_dsdkx")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 36
+text = "Show Total Damage Toggle"
+alignment = 0
+script = ExtResource("15_lc5u0")
+base_text = &"Show Total Damage: "
+variable_string = &"show_damage"
+
+[node name="ReturnButton" type="Button" parent="Options"]
+offset_left = -600.0
+offset_top = 600.0
+offset_right = -40.0
+offset_bottom = 644.0
+theme = ExtResource("2_dsdkx")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 36
+text = "Return"
+alignment = 0
+
+[node name="ZSpawner" type="Node2D" parent="."]
+process_mode = 3
+position = Vector2(288, 424)
+script = ExtResource("12_2sxps")
+
+[node name="Snore" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_y8g20")
+volume_db = -20.0
+bus = &"sfx"
+
+[node name="Lullaby" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_ww0nq")
+volume_db = -20.0
+bus = &"music"
+
+[node name="Ow" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_d85b8")
+volume_db = -10.0
+pitch_scale = 1.2
+bus = &"sfx"
+
+[node name="Impact" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_nxs1w")
+bus = &"sfx"
+
+[node name="Swish" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_8vpyk")
+volume_db = -10.0
+bus = &"sfx"
+
+[node name="Swish2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_8vpyk")
+volume_db = -5.0
+pitch_scale = 0.15
+bus = &"sfx"
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_nxs1w")
+bus = &"sfx"
+
+[node name="Scratch" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_8vpyk")
+volume_db = -10.0
+pitch_scale = 1.2
+bus = &"sfx"

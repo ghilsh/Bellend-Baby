@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://7yhq56rp4wat"]
+
+[ext_resource type="Script" uid="uid://dndqpxr3er0fh" path="res://UI/Radio.gd" id="1_bnebs"]
+
+[node name="Radio" type="Node"]
+script = ExtResource("1_bnebs")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"music"

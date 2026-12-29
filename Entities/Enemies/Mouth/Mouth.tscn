@@ -1,0 +1,183 @@
+[gd_scene load_steps=10 format=3 uid="uid://bosi1rmvdho3w"]
+
+[ext_resource type="PackedScene" uid="uid://chvpi6mjg1sm2" path="res://Entities/Enemies/Enemy.tscn" id="1_il7cx"]
+[ext_resource type="Texture2D" uid="uid://mnnkj1liqike" path="res://Assets/Images/mouth.png" id="2_jabcn"]
+[ext_resource type="Script" uid="uid://b7oc14xhermik" path="res://Entities/Enemies/Mouth/Mouth.gd" id="2_roun6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_roun6"]
+radius = 200.0
+
+[sub_resource type="Animation" id="Animation_lfs74"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape2D:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_27aew"]
+resource_name = "bounce"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.4, 0.8), Vector2(0.9, 1.1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.72, 1), Vector2(0.87, 1), Vector2(1.12, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_roun6"]
+resource_name = "death"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(3, 0.01)]
+}
+
+[sub_resource type="Animation" id="Animation_cumu3"]
+resource_name = "kiss"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.5, 1.5), Vector2(1.8, 2.2), Vector2(2, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cumu3"]
+_data = {
+&"RESET": SubResource("Animation_lfs74"),
+&"bounce": SubResource("Animation_27aew"),
+&"death": SubResource("Animation_roun6"),
+&"kiss": SubResource("Animation_cumu3")
+}
+
+[node name="Mouth" instance=ExtResource("1_il7cx")]
+script = ExtResource("2_roun6")
+max_hp = 6.0
+sprite_index = Dictionary[StringName, int]({
+&"alert": 0,
+&"approach": 0,
+&"hurt": 1,
+&"idle": 0,
+&"retreat": 1
+})
+hurt_sound = &"giggle"
+knockback_mult = 10.0
+
+[node name="Shadow" parent="." index="0"]
+position = Vector2(0, -3.37425)
+scale = Vector2(2, 0.749833)
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -40)
+texture = ExtResource("2_jabcn")
+hframes = 3
+
+[node name="HealthBar" parent="." index="2"]
+offset_top = -72.0
+offset_bottom = -69.0
+
+[node name="KissArea" type="Area2D" parent="." index="4"]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KissArea" index="0"]
+shape = SubResource("CircleShape2D_roun6")
+debug_color = Color(0.919625, 6.0741e-05, 0.697838, 0.42)
+
+[node name="HurtBox" parent="." index="5"]
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="10"]
+libraries = {
+&"": SubResource("AnimationLibrary_cumu3")
+}

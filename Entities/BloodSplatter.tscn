@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://iljkpnts8x1y"]
+
+[ext_resource type="Texture2D" uid="uid://bydv5fmvr5kq4" path="res://Assets/Images/particle.png" id="1_oj85w"]
+[ext_resource type="Script" uid="uid://dx8lgm1wisfsx" path="res://Entities/BloodSplatter.gd" id="2_hfyxl"]
+
+[node name="BloodSplatter" type="CPUParticles2D"]
+z_index = -1
+z_as_relative = false
+y_sort_enabled = true
+scale = Vector2(2, 2)
+amount = 32
+texture = ExtResource("1_oj85w")
+lifetime = 0.2
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 25.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 500.0
+scale_amount_max = 2.5
+color = Color(0.592157, 0, 0, 1)
+hue_variation_max = 1.0
+script = ExtResource("2_hfyxl")

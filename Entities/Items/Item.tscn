@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://dkce3fg4tnlhy"]
+
+[ext_resource type="Texture2D" uid="uid://cimpu0hpke0x3" path="res://Assets/Images/item.png" id="1_6qox0"]
+[ext_resource type="Script" uid="uid://bpxqfo7rqjs43" path="res://Entities/Items/Item.gd" id="1_r8gh0"]
+[ext_resource type="Texture2D" uid="uid://clq3mxknwgkfl" path="res://Assets/Images/shadow.png" id="2_fmc54"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6qox0"]
+radius = 90.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pushi"]
+size = Vector2(10, 10)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8caw1"]
+radius = 14.0
+height = 48.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8caw1"]
+size = Vector2(2, 2)
+
+[node name="Item" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_r8gh0")
+max_durability = 1.0
+rotate_around = true
+launch_mag = 300.0
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, -3)
+scale = Vector2(1.85648, 1.27778)
+texture = ExtResource("2_fmc54")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -11)
+scale = Vector2(2, 2)
+texture = ExtResource("1_6qox0")
+
+[node name="CollectionArea" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionArea"]
+shape = SubResource("CircleShape2D_6qox0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_pushi")
+
+[node name="HurtBox" type="Area2D" parent="." groups=["item_hurtbox"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, -10)
+shape = SubResource("CapsuleShape2D_8caw1")
+debug_color = Color(0.990786, 0.0914651, 0, 0.42)
+
+[node name="TerrainDetector" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TerrainDetector"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_8caw1")
+debug_color = Color(0.521701, 0.417401, 1, 0.42)

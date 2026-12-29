@@ -1,0 +1,181 @@
+[gd_scene load_steps=18 format=4 uid="uid://dxc7jepmjqby8"]
+
+[ext_resource type="Script" uid="uid://bc0o6iv8kb7ax" path="res://Rooms/Opening/Opening.gd" id="1_xipok"]
+[ext_resource type="TileSet" uid="uid://cu24qegkj6sn8" path="res://Tiles/tiles.tres" id="2_n7r5l"]
+[ext_resource type="Texture2D" uid="uid://b2hpyl3ejof0c" path="res://Assets/Images/collision.png" id="3_ic1x5"]
+[ext_resource type="TileSet" uid="uid://c3753iwn624bx" path="res://Tiles/props.tres" id="4_7lra3"]
+[ext_resource type="TileSet" uid="uid://bh203btlbyh8l" path="res://Tiles/fade.tres" id="4_me1wt"]
+[ext_resource type="PackedScene" uid="uid://dkvcqh08ahr5s" path="res://Entities/Player/Player.tscn" id="6_ndlar"]
+[ext_resource type="PackedScene" uid="uid://c14j0qiuyjnfs" path="res://Rooms/Opening/Scientist.tscn" id="7_pnd6b"]
+[ext_resource type="AudioStream" uid="uid://blf5pmaiicpuu" path="res://Assets/Sounds/murmur.ogg" id="8_hah1o"]
+[ext_resource type="PackedScene" uid="uid://ba2g0ptjwlgxb" path="res://Rooms/Opening/TestTube.tscn" id="9_kbgen"]
+[ext_resource type="AudioStream" uid="uid://cqved0lva0nal" path="res://Assets/Sounds/alarm.ogg" id="9_xipok"]
+[ext_resource type="PackedScene" uid="uid://dyc8olas6q4u0" path="res://Entities/Items/Crowbar.tscn" id="11_cuedf"]
+[ext_resource type="AudioStream" uid="uid://b7h7kj841m2tc" path="res://Assets/Sounds/bubbles.ogg" id="12_j72c8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mi7ia"]
+texture = ExtResource("3_ic1x5")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/z_index = 11
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_qjt84"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 9
+physics_layer_0/collision_mask = 9
+sources/0 = SubResource("TileSetAtlasSource_mi7ia")
+
+[sub_resource type="Animation" id="Animation_hah1o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RedFlash:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RedFlash:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pnd6b"]
+resource_name = "flash"
+length = 0.79
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RedFlash:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RedFlash:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 0), Color(1, 0, 0, 0.278431)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xipok"]
+_data = {
+&"RESET": SubResource("Animation_hah1o"),
+&"flash": SubResource("Animation_pnd6b")
+}
+
+[node name="Room" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_xipok")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAIAAQAAQAAAAAAAAAIAAUAAQAAAAAAAAAIAAYAAQAAAAAAAAAIAAcAAQAAAAAAAAAIAAgAAQAAAAAAAAAIAAkAAQAAAAAAAAAJAAQAAQAAAAAAAAAJAAUAAQAAAAAAAAAJAAYAAQAAAAAAAAAJAAcAAQAAAAAAAAAJAAgAAQAAAAAAAAAJAAkAAQAAAAAAAAAKAAQAAQAAAAAAAAAKAAUAAQAAAAAAAAAKAAYAAQAAAAAAAAAKAAcAAQAAAAAAAAAKAAgAAQAAAAAAAAAKAAkAAQAAAAAAAAALAAQAAQAAAAAAAAALAAUAAQAAAAAAAAALAAYAAQAAAAAAAAALAAcAAQAAAAAAAAALAAgAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAQAAQAAAAAAAAAMAAUAAQAAAAAAAAAMAAYAAQAAAAAAAAAMAAcAAQAAAAAAAAAMAAgAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAQAAQAAAAAAAAANAAUAAQAAAAAAAAANAAYAAQAAAAAAAAANAAcAAQAAAAAAAAANAAgAAQAAAAAAAAANAAkAAQAAAAAAAAAOAAQAAQAAAAAAAAAOAAUAAQAAAAAAAAAOAAYAAQAAAAAAAAAOAAcAAQAAAAAAAAAOAAgAAQAAAAAAAAAOAAkAAQAAAAAAAAAPAAkAAQAAAAAAAAAQAAkAAQAAAAAAAAARAAkAAQAAAAAAAAASAAkAAQAAAAAAAAAIAAoAAQAAAAAAAAAJAAoAAQAAAAAAAAAKAAoAAQAAAAAAAAALAAoAAQAAAAAAAAAMAAoAAQAAAAAAAAANAAoAAQAAAAAAAAAOAAoAAQAAAAAAAAAPAAoAAQAAAAAAAAAQAAoAAQAAAAAAAAARAAoAAQAAAAAAAAASAAoAAQAAAAAAAAA=")
+tile_set = ExtResource("2_n7r5l")
+
+[node name="Wall" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAALAAEAAQACAAEAAAAKAAEAAQACAAEAAAAJAAIAAQABAAAAAAAJAAMAAQABAAAAAAAKAAIAAQABAAAAAAAKAAMAAQABAAAAAAALAAIAAQABAAAAAAALAAMAAQABAAAAAAAJAAEAAQACAAEAAAAOAAEAAQADAAEAAAAOAAIAAQABAAAAAAAOAAMAAQABAAAAAAAMAAEAAQACAAEAAAAMAAIAAQABAAAAAAAMAAMAAQABAAAAAAANAAEAAQACAAEAAAANAAIAAQABAAAAAAANAAMAAQABAAAAAAAIAAEAAQADAAEAABAIAAIAAQABAAAAAAAIAAMAAQABAAAAAAAPAAYAAQADAAEAABAPAAcAAQABAAAAAAAQAAYAAQACAAEAAAAQAAcAAQABAAAAAAARAAYAAQACAAEAAAARAAcAAQABAAAAAAASAAYAAQADAAEAAAASAAcAAQABAAAAAAAIAAsAAQAAAAEAAAAJAAsAAQABAAEAAAAKAAsAAQABAAEAAAALAAsAAQABAAEAAAAMAAsAAQABAAEAAAANAAsAAQABAAEAAAAOAAsAAQABAAEAAAAPAAgAAQABAAAAAAAPAAsAAQABAAEAAAAQAAgAAQABAAAAAAAQAAsAAQABAAEAAAARAAgAAQABAAAAAAARAAsAAQABAAEAABASAAgAAQABAAAAAAASAAsAAQAAAAEAABA=")
+tile_set = ExtResource("2_n7r5l")
+
+[node name="Collision" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_set = SubResource("TileSet_qjt84")
+
+[node name="Props" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAOAAMAAAACAAMAAAA=")
+tile_set = ExtResource("4_7lra3")
+
+[node name="Fade" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAATAAkAAgAAAAEAAAATAAgAAgAAAAEAAAATAAcAAgAAAAEAAAATAAYAAgAAAAEAAAATAAUAAgAAAAEAAAATAAoAAgAAAAEAAAATAAsAAgAAAAEAAAATAAwAAgAAAAEAAAATAA0AAgAAAAEAAAATAA4AAgAAAAEAAAATAAMAAgAAAAEAAAATAAQAAgAAAAEAAAATAAEAAgAAAAEAAAATAAIAAgAAAAEAAAA=")
+tile_set = ExtResource("4_me1wt")
+
+[node name="Player" parent="." instance=ExtResource("6_ndlar")]
+position = Vector2(736, 285)
+
+[node name="TestTube" parent="." instance=ExtResource("9_kbgen")]
+position = Vector2(736, 296)
+has_player = true
+
+[node name="TestTube2" parent="." instance=ExtResource("9_kbgen")]
+position = Vector2(680, 280)
+
+[node name="TestTube3" parent="." instance=ExtResource("9_kbgen")]
+position = Vector2(792, 280)
+
+[node name="Scientist" parent="." instance=ExtResource("7_pnd6b")]
+position = Vector2(672, 448)
+
+[node name="Scientist2" parent="." instance=ExtResource("7_pnd6b")]
+position = Vector2(800, 512)
+step_up = true
+
+[node name="Scientist3" parent="." instance=ExtResource("7_pnd6b")]
+position = Vector2(904, 280)
+
+[node name="RedFlash" type="ColorRect" parent="."]
+visible = false
+z_index = 999
+offset_left = -1165.0
+offset_top = -616.0
+offset_right = 2923.0
+offset_bottom = 1704.0
+color = Color(1, 0, 0, 0)
+
+[node name="Flasher" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_xipok")
+}
+
+[node name="Murmur" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_hah1o")
+volume_db = -10.0
+bus = &"sfx"
+parameters/looping = true
+
+[node name="Alarm" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_xipok")
+bus = &"sfx"
+parameters/looping = false
+
+[node name="Crowbar" parent="." instance=ExtResource("11_cuedf")]
+visible = false
+position = Vector2(369, 225)
+
+[node name="Bubbles" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(735, 221)
+stream = ExtResource("12_j72c8")
+volume_db = -15.0
+pitch_scale = 0.8
+autoplay = true

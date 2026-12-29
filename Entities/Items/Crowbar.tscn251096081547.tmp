@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://dyc8olas6q4u0"]
+
+[ext_resource type="PackedScene" uid="uid://dkce3fg4tnlhy" path="res://Entities/Items/Item.tscn" id="1_n05fr"]
+[ext_resource type="Script" uid="uid://6siq2vktim1" path="res://Entities/Items/Crowbar.gd" id="2_1iy8a"]
+[ext_resource type="Texture2D" uid="uid://b8atktieb73m2" path="res://Assets/Images/crowbar.png" id="2_3sjnk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jktia"]
+size = Vector2(2, 2)
+
+[node name="Crowbar" instance=ExtResource("1_n05fr")]
+script = ExtResource("2_1iy8a")
+weapon = null
+rotate_around = true
+enemy_knockback = null
+player_knockback = null
+damage = 2.0
+attack_speed = null
+launch_mag = null
+
+[node name="Sprite2D" parent="." index="1"]
+rotation = 4.71239
+texture = ExtResource("2_3sjnk")
+
+[node name="CollisionShape2D" parent="HurtBox" index="0"]
+shape = SubResource("RectangleShape2D_jktia")

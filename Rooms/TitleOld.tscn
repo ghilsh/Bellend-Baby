@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3 uid="uid://buw56h8cfmufp"]
+
+[ext_resource type="Script" uid="uid://bnoqdk0ulnl2m" path="res://Rooms/TitleOld.gd" id="1_mxnio"]
+[ext_resource type="PackedScene" uid="uid://d3bell7ivmi8v" path="res://Rooms/Floor01/Normal/RoomFloor01Normal03.tscn" id="2_mxnio"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4filc"]
+font_size = 75
+
+[node name="Title" type="Node2D"]
+script = ExtResource("1_mxnio")
+room = ExtResource("2_mxnio")
+
+[node name="Label" type="Label" parent="."]
+offset_top = 176.0
+offset_right = 1152.0
+offset_bottom = 279.0
+text = "Bellend Baby"
+label_settings = SubResource("LabelSettings_4filc")
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="."]
+offset_left = 480.0
+offset_top = 296.0
+offset_right = 672.0
+offset_bottom = 332.0
+text = "Play"
+
+[node name="FloorThreeButton" type="Button" parent="."]
+offset_left = 480.0
+offset_top = 344.0
+offset_right = 672.0
+offset_bottom = 380.0
+text = "Skip opening
+"
+
+[node name="FloorTwoButton" type="Button" parent="."]
+offset_left = 480.0
+offset_top = 392.0
+offset_right = 672.0
+offset_bottom = 428.0
+text = "Skip to floor 2"
+
+[node name="FloorOneButton" type="Button" parent="."]
+offset_left = 480.0
+offset_top = 440.0
+offset_right = 672.0
+offset_bottom = 476.0
+text = "Skip to floor 1"
+
+[node name="ChosenButton" type="Button" parent="."]
+offset_left = 480.0
+offset_top = 488.0
+offset_right = 672.0
+offset_bottom = 524.0
+text = "Chosen Room"
+
+[node name="TestButton" type="Button" parent="."]
+offset_left = 480.0
+offset_top = 536.0
+offset_right = 672.0
+offset_bottom = 572.0
+text = "Test Room
+"
+
+[node name="TitleButton" type="Button" parent="."]
+offset_left = 480.0
+offset_top = 584.0
+offset_right = 672.0
+offset_bottom = 620.0
+text = "Final Title Screen
+"

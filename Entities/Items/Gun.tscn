@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://mobgxdj5aule"]
+
+[ext_resource type="PackedScene" uid="uid://dkce3fg4tnlhy" path="res://Entities/Items/Item.tscn" id="1_ryv4v"]
+[ext_resource type="PackedScene" uid="uid://cvaf4xi6pukkv" path="res://Entities/Items/Ammo/Bullet.tscn" id="2_aqtaw"]
+[ext_resource type="Texture2D" uid="uid://dckpfop7y7uc" path="res://Assets/Images/gun.png" id="2_q1xn0"]
+
+[node name="Gun" instance=ExtResource("1_ryv4v")]
+type = 1
+ammo_scene = ExtResource("2_aqtaw")
+max_durability = 30.0
+player_knockback = 600.0
+attack_speed = 0.1
+launch_mag = 500.0
+use_sound = &"gunshot2"
+use_sound_vol = 5.0
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_q1xn0")

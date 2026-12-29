@@ -1,0 +1,85 @@
+[gd_scene load_steps=7 format=3 uid="uid://b4oq3eddpgpt1"]
+
+[ext_resource type="PackedScene" uid="uid://cnagg8o3dk651" path="res://Entities/Items/Ammo/Ammo.tscn" id="1_mvt2n"]
+[ext_resource type="Script" uid="uid://caxooq80mkkg2" path="res://Entities/Items/Ammo/Bomb.gd" id="1_nyr31"]
+[ext_resource type="Texture2D" uid="uid://iy1us1thqe7x" path="res://Assets/Images/bomb.png" id="2_nyr31"]
+
+[sub_resource type="Animation" id="Animation_slae8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -19)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_nyr31"]
+resource_name = "bounce"
+length = 0.3
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -19), Vector2(0, -14.5), Vector2(0, -21.5), Vector2(0, -19)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.7, 1.526), Vector2(1.8, 2.263), Vector2(2, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rq0dl"]
+_data = {
+&"RESET": SubResource("Animation_slae8"),
+&"bounce": SubResource("Animation_nyr31")
+}
+
+[node name="Bomb" instance=ExtResource("1_mvt2n")]
+script = ExtResource("1_nyr31")
+
+[node name="Shadow" parent="." index="0"]
+position = Vector2(0, -4)
+scale = Vector2(1.25, 1.5)
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -19)
+texture = ExtResource("2_nyr31")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="4"]
+libraries = {
+&"": SubResource("AnimationLibrary_rq0dl")
+}
+autoplay = "bounce"

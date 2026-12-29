@@ -1,0 +1,93 @@
+[gd_scene load_steps=10 format=3 uid="uid://chvpi6mjg1sm2"]
+
+[ext_resource type="Texture2D" uid="uid://clq3mxknwgkfl" path="res://Assets/Images/shadow.png" id="1_da0hj"]
+[ext_resource type="Script" uid="uid://bpmldei7tjuue" path="res://Entities/Enemies/Enemy.gd" id="1_fln2h"]
+[ext_resource type="Texture2D" uid="uid://c14wdvy7wcudr" path="res://Assets/Images/enemy.png" id="2_fln2h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fln2h"]
+bg_color = Color(0.129558, 0.129559, 0.129558, 1)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+shadow_color = Color(0, 0, 0, 0.27451)
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yxp7e"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yxp7e"]
+size = Vector2(32, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fln2h"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yxp7e"]
+radius = 25.02
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fln2h"]
+size = Vector2(28, 10)
+
+[node name="Enemy" type="CharacterBody2D"]
+script = ExtResource("1_fln2h")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("1_da0hj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -57)
+scale = Vector2(2, 2)
+texture = ExtResource("2_fln2h")
+hframes = 2
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -30.0
+offset_top = -120.0
+offset_right = 30.0
+offset_bottom = -117.0
+theme_override_styles/background = SubResource("StyleBoxFlat_fln2h")
+theme_override_styles/fill = SubResource("StyleBoxFlat_yxp7e")
+value = 60.0
+show_percentage = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_yxp7e")
+
+[node name="HurtBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CircleShape2D_fln2h")
+debug_color = Color(0.967195, 0.182391, 0, 0.42)
+
+[node name="HitBox" type="Area2D" parent="."]
+visible = false
+position = Vector2(0, -9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_yxp7e")
+debug_color = Color(0.831774, 0.00139156, 0.941427, 0.42)
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+visible = false
+enabled = false
+target_position = Vector2(500, 0)
+collision_mask = 5
+
+[node name="TerrainDetector" type="Area2D" parent="."]
+visible = false
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TerrainDetector"]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_fln2h")
+debug_color = Color(0.521701, 0.417401, 1, 0.42)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 15.0
+path_postprocessing = 1
+radius = 175.0

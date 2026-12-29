@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dyc8olas6q4u0"]
+
+[ext_resource type="PackedScene" uid="uid://dkce3fg4tnlhy" path="res://Entities/Items/Item.tscn" id="1_n05fr"]
+[ext_resource type="Script" uid="uid://6siq2vktim1" path="res://Entities/Items/Crowbar.gd" id="2_1iy8a"]
+[ext_resource type="Texture2D" uid="uid://b8atktieb73m2" path="res://Assets/Images/crowbar.png" id="2_3sjnk"]
+
+[node name="Crowbar" instance=ExtResource("1_n05fr")]
+script = ExtResource("2_1iy8a")
+max_durability = 30.0
+player_knockback = 1000.0
+damage = 2.0
+launch_mag = 600.0
+use_sound = &"crowbar2"
+
+[node name="Sprite2D" parent="." index="1"]
+rotation = 4.71239
+texture = ExtResource("2_3sjnk")

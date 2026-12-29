@@ -1,0 +1,179 @@
+[gd_scene load_steps=11 format=3 uid="uid://g52ul3s7hddi"]
+
+[ext_resource type="PackedScene" uid="uid://chvpi6mjg1sm2" path="res://Entities/Enemies/Enemy.tscn" id="1_tw3kl"]
+[ext_resource type="Script" uid="uid://bjv108xcdcc8a" path="res://Entities/Enemies/Vomiter/Vomiter.gd" id="2_ay3ye"]
+[ext_resource type="Texture2D" uid="uid://dd8djsxexcoq2" path="res://Assets/Images/vomiter.png" id="2_jnr04"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jnr04"]
+size = Vector2(36, 7)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jnr04"]
+radius = 17.0
+height = 138.0
+
+[sub_resource type="Animation" id="Animation_ay3ye"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -38)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_sowee"]
+resource_name = "brace"
+length = 0.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -38), Vector2(0, -27), Vector2(0, -23), Vector2(0, -43), Vector2(0, -38)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.4, 1.421), Vector2(2.6, 1.2), Vector2(1.8, 2.263), Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_jnr04"]
+resource_name = "change_state"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -38), Vector2(0, -32.15), Vector2(0, -40.15), Vector2(0, -38)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.5, 1.69211), Vector2(1.9, 2.1), Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_o7ojh"]
+resource_name = "death"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -38), Vector2(0, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(6, 0.026)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ay3ye"]
+_data = {
+&"RESET": SubResource("Animation_ay3ye"),
+&"brace": SubResource("Animation_sowee"),
+&"change_state": SubResource("Animation_jnr04"),
+&"death": SubResource("Animation_o7ojh")
+}
+
+[node name="Vomiter" instance=ExtResource("1_tw3kl")]
+script = ExtResource("2_ay3ye")
+sprite_index = Dictionary[StringName, int]({
+&"alert": 0,
+&"brace": 2,
+&"hurt": 1,
+&"idle": 0,
+&"vomit": 1
+})
+
+[node name="Shadow" parent="." index="0"]
+position = Vector2(0, -4)
+scale = Vector2(5, 2)
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -38)
+texture = ExtResource("2_jnr04")
+hframes = 3
+
+[node name="HealthBar" parent="." index="2"]
+offset_top = -83.0
+offset_bottom = -80.0
+
+[node name="CollisionShape2D" parent="." index="3"]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_jnr04")
+
+[node name="HurtBox" parent="." index="4"]
+visible = false
+
+[node name="CollisionShape2D" parent="HurtBox" index="0"]
+position = Vector2(0, -12)
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(0, -2)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_jnr04")
+
+[node name="TerrainDetector" parent="." index="7"]
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="9"]
+libraries = {
+&"": SubResource("AnimationLibrary_ay3ye")
+}

@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://dn3lbrb3ycam6"]
+
+[ext_resource type="Script" uid="uid://bud1twa6lov7x" path="res://Rooms/ElevatorTransition.gd" id="1_cp8y2"]
+[ext_resource type="Texture2D" uid="uid://c0mdvme1l3x8e" path="res://Assets/Images/player.png" id="2_78stf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_muub4"]
+font_size = 48
+
+[node name="ElevatorTransition" type="Node2D"]
+script = ExtResource("1_cp8y2")
+
+[node name="Player" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(169, 489)
+scale = Vector2(5, 5)
+texture = ExtResource("2_78stf")
+hframes = 4
+frame = 3
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = 283.0
+offset_top = 259.0
+offset_right = 830.0
+offset_bottom = 396.0
+text = "ELEVATOR TRANSITION 
+ANIMATION PENDING"
+label_settings = SubResource("LabelSettings_muub4")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)

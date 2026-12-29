@@ -1,0 +1,151 @@
+[gd_scene load_steps=12 format=3 uid="uid://ddx6fsu53x8c7"]
+
+[ext_resource type="Script" uid="uid://lypkkms0xoje" path="res://UI/Overlay.gd" id="1_e38v6"]
+[ext_resource type="Texture2D" uid="uid://vwn2k58i23ds" path="res://Assets/Images/heart_hurt.png" id="2_2ajvm"]
+[ext_resource type="PackedScene" uid="uid://dv25384rat7h0" path="res://UI/InventorySlot.tscn" id="2_diepb"]
+[ext_resource type="Texture2D" uid="uid://ceikfnkwaw1v3" path="res://Assets/Images/heart.png" id="2_maofk"]
+[ext_resource type="Texture2D" uid="uid://dym78rmbmrkwd" path="res://Assets/Images/clock.png" id="5_on8cv"]
+[ext_resource type="FontFile" uid="uid://6c8b2kkn2x1q" path="res://Assets/Fonts/PixeloidSans-nR3g1.ttf" id="6_08ac3"]
+[ext_resource type="Texture2D" uid="uid://3o002rid7im4" path="res://Assets/Images/elevator_icon.png" id="7_5a801"]
+[ext_resource type="Texture2D" uid="uid://cexe6y2s7d3kl" path="res://Assets/Images/progress_bar.png" id="7_i44ce"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_i44ce"]
+font = ExtResource("6_08ac3")
+font_size = 36
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sfvny"]
+font = ExtResource("6_08ac3")
+font_size = 18
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5a801"]
+line_spacing = 0.0
+font = ExtResource("6_08ac3")
+font_size = 18
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Overlay" type="CanvasLayer"]
+script = ExtResource("1_e38v6")
+
+[node name="Health" type="Node2D" parent="."]
+
+[node name="Empty" type="NinePatchRect" parent="Health"]
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 104.0
+offset_bottom = 43.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_2ajvm")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Full" type="NinePatchRect" parent="Health"]
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 104.0
+offset_bottom = 43.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_maofk")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Floor" type="Node2D" parent="."]
+
+[node name="Elevator" type="Sprite2D" parent="Floor"]
+position = Vector2(42, 104)
+scale = Vector2(2, 2)
+texture = ExtResource("7_5a801")
+
+[node name="RoomLabel" type="Label" parent="Floor"]
+offset_left = 77.0
+offset_top = 93.0
+offset_right = 149.0
+offset_bottom = 137.0
+text = "5/5"
+label_settings = SubResource("LabelSettings_i44ce")
+
+[node name="FloorLabel" type="Label" parent="Floor"]
+offset_left = 77.0
+offset_top = 77.0
+offset_right = 150.0
+offset_bottom = 99.0
+text = "Floor 3"
+label_settings = SubResource("LabelSettings_sfvny")
+
+[node name="Inventory" type="Node2D" parent="."]
+
+[node name="InventorySlot" parent="Inventory" instance=ExtResource("2_diepb")]
+position = Vector2(908, 40)
+
+[node name="InventorySlot2" parent="Inventory" instance=ExtResource("2_diepb")]
+position = Vector2(976, 40)
+id = 1
+
+[node name="InventorySlot3" parent="Inventory" instance=ExtResource("2_diepb")]
+position = Vector2(1044, 40)
+id = 2
+
+[node name="InventorySlot4" parent="Inventory" instance=ExtResource("2_diepb")]
+position = Vector2(1112, 40)
+id = 3
+
+[node name="Timer" type="Node2D" parent="."]
+visible = false
+
+[node name="Clock" type="Sprite2D" parent="Timer"]
+position = Vector2(44, 102)
+scale = Vector2(2, 2)
+texture = ExtResource("5_on8cv")
+
+[node name="Label" type="Label" parent="Timer"]
+offset_left = 77.5
+offset_top = 86.0
+offset_right = 237.5
+offset_bottom = 130.0
+text = "12:00.00"
+label_settings = SubResource("LabelSettings_i44ce")
+
+[node name="Damage" type="Node2D" parent="."]
+visible = false
+
+[node name="Clock" type="Sprite2D" parent="Damage"]
+position = Vector2(44, 102)
+scale = Vector2(2, 2)
+texture = ExtResource("2_2ajvm")
+
+[node name="Label" type="Label" parent="Damage"]
+offset_left = 78.0
+offset_top = 82.0
+offset_right = 238.0
+offset_bottom = 126.0
+text = "12.0"
+label_settings = SubResource("LabelSettings_i44ce")
+
+[node name="ProgressBar" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(512, 48)
+scale = Vector2(2, 2)
+texture = ExtResource("7_i44ce")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_left = 1032.0
+offset_top = 80.0
+offset_right = 1152.0
+offset_bottom = 128.0
+color = Color(0, 0, 0, 0.223529)
+
+[node name="Label2" type="Label" parent="."]
+visible = false
+offset_left = 984.0
+offset_top = 80.0
+offset_right = 1136.0
+offset_bottom = 124.0
+text = "Floor 3
+Room 1/5"
+label_settings = SubResource("LabelSettings_5a801")
+horizontal_alignment = 2

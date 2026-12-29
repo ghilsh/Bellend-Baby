@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://ca42haw54qbvw"]
+
+[ext_resource type="PackedScene" uid="uid://dkce3fg4tnlhy" path="res://Entities/Items/Item.tscn" id="1_ivstb"]
+[ext_resource type="Script" uid="uid://du5bbrckbwbto" path="res://Entities/Items/Knife.gd" id="2_igwuh"]
+[ext_resource type="Texture2D" uid="uid://3karosuw5ob0" path="res://Assets/Images/knife.png" id="3_fut53"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fut53"]
+radius = 6.0
+height = 20.0
+
+[node name="Knife" instance=ExtResource("1_ivstb")]
+script = ExtResource("2_igwuh")
+max_durability = 30.0
+stagger_enemy = false
+enemy_knockback = 50.0
+player_knockback = 600.0
+damage = 1.75
+disabled_ratio = 0.99
+use_sound = &"knife"
+
+[node name="Shadow" parent="." index="0"]
+position = Vector2(0, -1)
+scale = Vector2(1.85648, 0.888889)
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -6)
+rotation = -1.5708
+texture = ExtResource("3_fut53")
+
+[node name="HurtBox" parent="." index="4"]
+scale = Vector2(3, 3)
+
+[node name="CollisionShape2D" parent="HurtBox" index="0"]
+position = Vector2(-4.47035e-08, -6)
+shape = SubResource("CapsuleShape2D_fut53")

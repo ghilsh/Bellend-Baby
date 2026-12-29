@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://cnagg8o3dk651"]
+
+[ext_resource type="Script" uid="uid://bavklopyh55fg" path="res://Entities/Items/Ammo/Ammo.gd" id="1_5e7ep"]
+[ext_resource type="Texture2D" uid="uid://clq3mxknwgkfl" path="res://Assets/Images/shadow.png" id="2_0gfgo"]
+[ext_resource type="Texture2D" uid="uid://boqep0rdu2u3l" path="res://Assets/Images/ammo.png" id="3_0gfgo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0gfgo"]
+size = Vector2(1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0gfgo"]
+
+[node name="Ammo" type="CharacterBody2D"]
+script = ExtResource("1_5e7ep")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = ExtResource("2_0gfgo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("3_0gfgo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_0gfgo")
+disabled = true
+
+[node name="CollisionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionArea"]
+shape = SubResource("CircleShape2D_0gfgo")
+debug_color = Color(1, 0, 0, 0.419608)

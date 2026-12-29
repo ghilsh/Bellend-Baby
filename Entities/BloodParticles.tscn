@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0ihqpfsvwohq"]
+
+[sub_resource type="Curve" id="Curve_fln2h"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_yxp7e"]
+offsets = PackedFloat32Array(0, 0.753333, 1)
+colors = PackedColorArray(0.592157, 0, 0, 1, 0.79, 0, 0, 1, 1, 0, 0, 0)
+
+[node name="BloodParticles" type="CPUParticles2D"]
+emitting = false
+amount = 75
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 490)
+initial_velocity_min = 20.0
+initial_velocity_max = 400.0
+scale_amount_min = 10.0
+scale_amount_max = 20.0
+scale_amount_curve = SubResource("Curve_fln2h")
+color_ramp = SubResource("Gradient_yxp7e")
+hue_variation_max = 1.0

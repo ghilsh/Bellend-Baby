@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://47jb5hww6c4k"]
+
+[ext_resource type="PackedScene" uid="uid://iljkpnts8x1y" path="res://Entities/BloodSplatter.tscn" id="1_ot8r6"]
+[ext_resource type="Script" uid="uid://de5or8l5dki8d" path="res://Entities/Enemies/Vomiter/Vomit.gd" id="1_wi500"]
+
+[node name="Vomit" type="Node2D"]
+script = ExtResource("1_wi500")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+z_index = -2
+offset_left = -104.0
+offset_top = -104.0
+offset_right = 395.0
+offset_bottom = 93.0
+color = Color(0, 0, 0, 1)
+
+[node name="Particles" parent="." instance=ExtResource("1_ot8r6")]
+amount = 100
+initial_velocity_max = 750.0
+color = Color(0.22678, 0.34, 0.2142, 1)
+script = null
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PackedVector2Array(170, -50, 170, 50, 12, 7, 12, -5)
+disabled = true

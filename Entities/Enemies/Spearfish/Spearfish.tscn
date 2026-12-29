@@ -1,0 +1,209 @@
+[gd_scene load_steps=12 format=3 uid="uid://c5hxf41q2a56l"]
+
+[ext_resource type="PackedScene" uid="uid://chvpi6mjg1sm2" path="res://Entities/Enemies/Enemy.tscn" id="1_u8quc"]
+[ext_resource type="Script" uid="uid://jbvh114n0bgp" path="res://Entities/Enemies/Spearfish/Spearfish.gd" id="2_55j12"]
+[ext_resource type="Texture2D" uid="uid://sdgrjf2b6i8x" path="res://Assets/Images/spearfish.png" id="2_f3pbt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f3pbt"]
+size = Vector2(8, 2)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f3pbt"]
+radius = 14.0
+
+[sub_resource type="Animation" id="Animation_55j12"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_1h7ae"]
+resource_name = "change_state"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -32), Vector2(0, -27), Vector2(0, -33), Vector2(0, -32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.5, 1.7), Vector2(1.9, 2.1), Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_f3pbt"]
+resource_name = "charge"
+length = 0.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -32), Vector2(0, -24), Vector2(0, -22)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.5, 1.5), Vector2(2.6, 1.4)]
+}
+
+[sub_resource type="Animation" id="Animation_n8lls"]
+resource_name = "death"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(6, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -32), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fc0pr"]
+resource_name = "leap"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.7, 1.5), Vector2(1.9, 2.1), Vector2(2, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fc0pr"]
+_data = {
+&"RESET": SubResource("Animation_55j12"),
+&"change_state": SubResource("Animation_1h7ae"),
+&"charge": SubResource("Animation_f3pbt"),
+&"death": SubResource("Animation_n8lls"),
+&"leap": SubResource("Animation_fc0pr")
+}
+
+[node name="Spearfish" instance=ExtResource("1_u8quc")]
+script = ExtResource("2_55j12")
+max_hp = 6.0
+sprite_index = Dictionary[StringName, int]({
+&"alert": 0,
+&"charge": 1,
+&"hurt": 2,
+&"idle": 0,
+&"leap": 2
+})
+hurt_sound = &"gurgle"
+friction = 4500.0
+knockback_mult = 12.0
+
+[node name="Shadow" parent="." index="0"]
+position = Vector2(0, -3.99925)
+scale = Vector2(5, 1.77794)
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -32)
+texture = ExtResource("2_f3pbt")
+hframes = 3
+
+[node name="HealthBar" parent="." index="2"]
+offset_top = -75.0
+offset_bottom = -72.0
+
+[node name="CollisionShape2D" parent="." index="3"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_f3pbt")
+
+[node name="HurtBox" parent="." index="4"]
+visible = false
+
+[node name="HitBox" parent="." index="5"]
+visible = true
+position = Vector2(0, -2)
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_f3pbt")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="9"]
+libraries = {
+&"": SubResource("AnimationLibrary_fc0pr")
+}
