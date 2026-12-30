@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://b2hbltea8o0a8"]
+[gd_scene load_steps=36 format=3 uid="uid://b2hbltea8o0a8"]
 
 [ext_resource type="Texture2D" uid="uid://chcjwvj0hh27r" path="res://Assets/Images/title_wall.png" id="1_1metr"]
 [ext_resource type="Script" uid="uid://t848g8xvres2" path="res://Rooms/Title/Title.gd" id="1_kpeef"]
@@ -93,6 +93,13 @@ font = ExtResource("6_bl5w5")
 font_size = 36
 outline_size = 18
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0yxpw"]
+line_spacing = -20.0
+font = ExtResource("6_bl5w5")
+font_size = 18
+shadow_size = 18
+shadow_color = Color(0, 0, 0, 1)
 
 [node name="Title" type="Node2D"]
 script = ExtResource("1_kpeef")
@@ -208,7 +215,7 @@ offset_right = 1171.0
 offset_bottom = 537.0
 theme = ExtResource("7_7ji58")
 theme_override_font_sizes/font_size = 48
-text = "  Controls & Tips"
+text = "  How to Play"
 alignment = 0
 
 [node name="QuitButton" type="Button" parent="Overlay"]
@@ -233,22 +240,22 @@ offset_left = 1104.0
 offset_top = 616.0
 offset_right = 1147.0
 offset_bottom = 638.0
-text = "v1.0"
+text = "v1.1"
 label_settings = SubResource("LabelSettings_dkc6k")
 
 [node name="TwitterButton" type="TextureButton" parent="Overlay"]
-offset_left = 1008.0
-offset_top = 600.0
-offset_right = 1048.0
-offset_bottom = 640.0
+offset_left = 984.0
+offset_top = 592.0
+offset_right = 1034.0
+offset_bottom = 642.0
 texture_normal = ExtResource("11_eiycc")
 texture_hover = ExtResource("12_b5td6")
 
 [node name="BlueskyButton" type="TextureButton" parent="Overlay"]
-offset_left = 1056.0
-offset_top = 600.0
-offset_right = 1096.0
-offset_bottom = 640.0
+offset_left = 1040.0
+offset_top = 592.0
+offset_right = 1090.0
+offset_bottom = 642.0
 texture_normal = ExtResource("12_qa8ck")
 texture_hover = ExtResource("14_0yxpw")
 
@@ -389,7 +396,6 @@ alignment = 0
 visible = false
 
 [node name="Pivot" type="Node2D" parent="Hints"]
-modulate = Color(1, 1, 1, 0)
 
 [node name="TextureRect" type="TextureRect" parent="Hints/Pivot"]
 material = SubResource("ShaderMaterial_fawmv")
@@ -401,9 +407,9 @@ stretch_mode = 1
 
 [node name="Pages" type="Node2D" parent="Hints/Pivot"]
 
-[node name="Page01" type="Node2D" parent="Hints/Pivot/Pages"]
+[node name="Controls" type="Node2D" parent="Hints/Pivot/Pages"]
 
-[node name="Header" type="Label" parent="Hints/Pivot/Pages/Page01"]
+[node name="Header" type="Label" parent="Hints/Pivot/Pages/Controls"]
 offset_right = 1152.0
 offset_bottom = 232.0
 text = "CONTROLS:"
@@ -411,7 +417,7 @@ label_settings = SubResource("LabelSettings_7ji58")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Label" type="Label" parent="Hints/Pivot/Pages/Page01"]
+[node name="Label" type="Label" parent="Hints/Pivot/Pages/Controls"]
 offset_top = 224.0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -426,29 +432,85 @@ Pause: Esc"
 label_settings = SubResource("LabelSettings_g62eo")
 horizontal_alignment = 1
 
-[node name="Page02" type="Node2D" parent="Hints/Pivot/Pages"]
+[node name="Combat" type="Node2D" parent="Hints/Pivot/Pages"]
 modulate = Color(1, 1, 1, 0)
 
-[node name="Header" type="Label" parent="Hints/Pivot/Pages/Page02"]
+[node name="Header" type="Label" parent="Hints/Pivot/Pages/Combat"]
 offset_right = 1152.0
-offset_bottom = 275.0
-text = "TIPS:"
+offset_bottom = 320.0
+text = "COMBAT:"
 label_settings = SubResource("LabelSettings_7ji58")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Label" type="Label" parent="Hints/Pivot/Pages/Page02"]
+[node name="Label" type="Label" parent="Hints/Pivot/Pages/Combat"]
+offset_top = 320.0
+offset_right = 1152.0
+offset_bottom = 648.0
+text = "- Enemies will often be invulnerable while attacking, 
+so waiting for the right time to strike is key.
+- Dodge their attacks and counterattack when you get 
+an opening, instead of just swinging wildly."
+label_settings = SubResource("LabelSettings_g62eo")
+horizontal_alignment = 1
+
+[node name="Weapons" type="Node2D" parent="Hints/Pivot/Pages"]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Header" type="Label" parent="Hints/Pivot/Pages/Weapons"]
+offset_right = 1152.0
+offset_bottom = 240.0
+text = "WEAPONS:"
+label_settings = SubResource("LabelSettings_7ji58")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Label" type="Label" parent="Hints/Pivot/Pages/Weapons"]
+offset_top = 240.0
+offset_right = 1152.0
+offset_bottom = 648.0
+text = "- CROWBAR: Standard weapon
+- LIGHTSABER: Smaller hitbox then crowbars, but higher
+attack velocity
+- KNIFE: Doesn't stagger enemies, but low cooldown time
+- AXE: Slow build up, but large damage output
+- Weapons have low durability, so make sure to 
+allocate the right ones for the right enemies."
+label_settings = SubResource("LabelSettings_g62eo")
+horizontal_alignment = 1
+
+[node name="Jumping" type="Node2D" parent="Hints/Pivot/Pages"]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Header" type="Label" parent="Hints/Pivot/Pages/Jumping"]
+offset_right = 1152.0
+offset_bottom = 275.0
+text = "JUMPING:"
+label_settings = SubResource("LabelSettings_7ji58")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Label" type="Label" parent="Hints/Pivot/Pages/Jumping"]
 offset_top = 271.0
 offset_right = 1152.0
 offset_bottom = 648.0
-text = "- Holding the movement keys when you jump 
-causes you to travel further.
-- Weapons have low durability, so make sure you 
-allocate the right ones for the right enemies.
-- Your rank is solely decided by the total amount 
-of damage you take."
+text = "- Jumping is the optimal way to avoid enemies, as it 
+maxes out your velocity in any given direction instantly.
+- Letting go of the movement keys mid-jump slows you
+down, allowing for more precise platforming.
+- Jumping in the opposite direction you're moving in
+can negate knockback after attacking."
 label_settings = SubResource("LabelSettings_g62eo")
 horizontal_alignment = 1
+
+[node name="PageNum" type="Label" parent="Hints/Pivot"]
+offset_top = 608.0
+offset_right = 1152.0
+offset_bottom = 632.0
+text = "1/4"
+label_settings = SubResource("LabelSettings_0yxpw")
+horizontal_alignment = 1
+vertical_alignment = 2
 
 [node name="BackButton" type="Button" parent="Hints/Pivot"]
 offset_left = 32.0

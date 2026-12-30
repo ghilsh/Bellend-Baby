@@ -52,8 +52,9 @@ tile_set = ExtResource("6_88gg1")
 [node name="Player" parent="." instance=ExtResource("7_5137o")]
 position = Vector2(416, 576)
 
-[node name="EnemyGroups" type="Node2D" parent="."]
+[node name="EnemyGroups" type="Node2D" parent="." node_paths=PackedStringArray("forced_group")]
 script = ExtResource("8_lmrbx")
+forced_group = NodePath("Group3")
 
 [node name="Group1" type="Node2D" parent="EnemyGroups"]
 

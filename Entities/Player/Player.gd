@@ -201,16 +201,27 @@ func _input(event):
 	if event.is_action_pressed(&"jump"):
 		coyote_time = COYOTE_TIME_INIT
 	
-	if event.is_action_pressed(&"scroll_left") && !lock_item:
-		var new_slot = Global.current_slot - 1
-		if new_slot == -1: new_slot = 3
-		change_held(new_slot)
-		get_tree().call_group(&"slot", &"update")
-	if event.is_action_pressed(&"scroll_right") && !lock_item:
-		var new_slot = Global.current_slot + 1
-		if new_slot == 4: new_slot = 0
-		change_held(new_slot)
-		get_tree().call_group(&"slot", &"update")
+	if !lock_item:
+		if event.is_action_pressed(&"scroll_left"):
+			var new_slot = Global.current_slot - 1
+			if new_slot == -1: new_slot = 3
+			change_held(new_slot)
+		if event.is_action_pressed(&"scroll_right"):
+			var new_slot = Global.current_slot + 1
+			if new_slot == 4: new_slot = 0
+			change_held(new_slot)
+		if event.is_action_pressed(&"slot_1"): change_held(0)
+		if event.is_action_pressed(&"slot_2"): change_held(1)
+		if event.is_action_pressed(&"slot_3"): change_held(2)
+		if event.is_action_pressed(&"slot_4"): change_held(3)
+
+func change_held(num):
+	if inventory[Global.current_slot] != null:
+		inventory[Global.current_slot].change_state(&"pocketed")
+	Global.current_slot = num
+	if inventory[Global.current_slot] != null:
+		inventory[Global.current_slot].change_state(&"held")
+	get_tree().call_group(&"slot", &"update")
 
 func receive_damage(damage:float,react:=true,bleed:=true):
 	if is_invince(): return
@@ -229,21 +240,18 @@ func trigger_shroomed():
 	$Sprite2D/Mushroom/AnimationPlayer.play("shroom")
 
 func on_hazard():
-	if !is_invince(): super()
+	if hazard_invince > 0.0 or !grounded or current_state == &"death": return
+#	hazard_invince = 0.5
+	receive_damage(0.5,false,false)
+	if hp >= 0.5: invince_time = INVINCE_TIME
 
 func on_vomit():
-	if !is_invince(): super()
+	if !is_invince(): 
+		super()
 
 func is_invince():
 	if invince_time >= 0 or current_state == &"hurt": return true
 	else: return false
-
-func change_held(num):
-	if inventory[Global.current_slot] != null:
-		inventory[Global.current_slot].change_state(&"pocketed")
-	Global.current_slot = num
-	if inventory[Global.current_slot] != null:
-		inventory[Global.current_slot].change_state(&"held")
 
 func equip_item(item):
 	if inventory[Global.current_slot] == null:

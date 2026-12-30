@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=4 uid="uid://01ngx4yhk14a"]
+[gd_scene load_steps=16 format=4 uid="uid://01ngx4yhk14a"]
 
 [ext_resource type="Script" uid="uid://dhvh1xw4kyij6" path="res://Rooms/Room.gd" id="1_sw1tx"]
 [ext_resource type="TileSet" uid="uid://cu24qegkj6sn8" path="res://Tiles/tiles.tres" id="2_6px8u"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dkvcqh08ahr5s" path="res://Entities/Player/Player.tscn" id="8_0axws"]
 [ext_resource type="PackedScene" uid="uid://chvpi6mjg1sm2" path="res://Entities/Enemies/Enemy.tscn" id="9_2hefy"]
 [ext_resource type="PackedScene" uid="uid://cuyfwplv4paw7" path="res://Entities/Items/Lightsaber.tscn" id="10_sw1tx"]
+[ext_resource type="PackedScene" uid="uid://47jb5hww6c4k" path="res://Entities/Enemies/Vomiter/Vomit.tscn" id="11_sw1tx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e5ttg"]
 texture = ExtResource("3_olb0o")
@@ -76,7 +77,7 @@ tile_map_data = PackedByteArray("AAAOABMAAQAAAAAAAAAOABQAAQAAAAAAAAAOABUAAQAAAAA
 tile_set = ExtResource("6_wfy7j")
 
 [node name="Player" parent="." instance=ExtResource("8_0axws")]
-position = Vector2(471, 690)
+position = Vector2(797, 738)
 
 [node name="Barrier" parent="." instance=ExtResource("7_2seql")]
 position = Vector2(1408, 768)
@@ -86,8 +87,11 @@ position = Vector2(256, 320)
 scale = Vector2(-1, 1)
 
 [node name="Enemy" parent="." instance=ExtResource("9_2hefy")]
-position = Vector2(618, 705)
+position = Vector2(413, 784)
 max_hp = 999.0
 
 [node name="Lightsaber" parent="." instance=ExtResource("10_sw1tx")]
-position = Vector2(445, 720)
+position = Vector2(307, 792)
+
+[node name="Vomit" parent="." instance=ExtResource("11_sw1tx")]
+position = Vector2(852, 731)

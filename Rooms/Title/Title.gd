@@ -7,25 +7,29 @@ extends Node2D
 @onready var hint_button := $Overlay/HintButton
 @onready var quit_button := $Overlay/QuitButton
 @onready var return_button := $Options/ReturnButton
-@onready var buttons := [$Overlay/StartButton, $Overlay/OptionsButton, $Overlay/HintButton, $Overlay/QuitButton]
+@onready var buttons := [$Overlay/StartButton, $Overlay/OptionsButton, $Overlay/HintButton, $Overlay/QuitButton, $Overlay/TwitterButton, $Overlay/BlueskyButton]
 @onready var options := $Options
 @onready var hints := $Hints
 @onready var hints_pivot := $Hints/Pivot
 @onready var pages := $Hints/Pivot/Pages
 @onready var hint_back_button := $Hints/Pivot/BackButton
 @onready var hint_next_button := $Hints/Pivot/NextButton
+@onready var hint_page_num := $Hints/Pivot/PageNum
 @onready var twitter_button := $Overlay/TwitterButton
 @onready var bluesky_button := $Overlay/BlueskyButton
 @onready var camera := $Camera2D
 @onready var opening_scene := preload("res://Rooms/Opening/Opening.tscn")
 
 var target_pos : Vector2
-var page_num := 1
+var page_num := 0
 var turning_page := false
 var bubbles_init_vol := 0.0
 
 func _ready():
 	Global.can_pause = false
+	hints.visible = false
+	hints_pivot.modulate = Color(1,1,1,0)
+	
 	start_button.pressed.connect(start_pressed)
 	options_button.pressed.connect(options_pressed)
 	hint_button.pressed.connect(hint_pressed)
@@ -137,12 +141,12 @@ func hint_back_pressed():
 
 func hint_next_pressed():
 	if turning_page: return
+	var page_order := pages.get_children()
+	var size := pages.get_children().size()-1
 	turning_page = true
-	var current_page := $Hints/Pivot/Pages/Page01
-	var new_page := $Hints/Pivot/Pages/Page02
-	if page_num == 2:
-		current_page = $Hints/Pivot/Pages/Page02
-		new_page = $Hints/Pivot/Pages/Page01
+	var current_page := page_order[page_num]
+	var new_page := page_order[0]
+	if page_num < size: new_page = page_order[page_num+1]
 	new_page.position.x = -100
 	$Swish2.play()
 	
@@ -152,10 +156,11 @@ func hint_next_pressed():
 	flip_tween.parallel().tween_property(new_page,"modulate",Color(1,1,1,1),0.3).set_trans(Tween.TRANS_SINE)
 	flip_tween.parallel().tween_property(new_page,"position",Vector2(0,0),0.3).set_trans(Tween.TRANS_SINE)
 	
+	page_num += 1
+	if page_num > size: page_num = 0
+	hint_page_num.text = str(page_num+1)+"/4"
 	await flip_tween.finished
 	turning_page = false
-	page_num += 1
-	if page_num > 2: page_num = 1
 
 func quit_pressed():
 	if !OS.has_feature("web"): get_tree().quit()
