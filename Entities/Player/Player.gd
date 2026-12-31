@@ -20,6 +20,7 @@ const AIRBORNE_DECEL := 2000.0
 const MAX_HP := 4.0
 const INVINCE_TIME := 1.0
 const COYOTE_TIME_INIT := 0.1
+const INIT_JUMP_GRACE_TIME := 0.15
 const WEAPON_COOLDOWN_AMOUNT := 0 # not using
 
 var coyote_time := 0.0
@@ -32,6 +33,7 @@ var expression_index := {&"normal":0,&"hurt":2,&"eating":3}
 var expression := &"normal"
 var spawn_point : Vector2
 var edge_count := 0
+var jump_grace_time := 0.0
 
 var inventory := {0:null, 1:null, 2:null, 3:null}
 var lock_item := false
@@ -47,6 +49,7 @@ func _physics_process(delta):
 	coyote_time -= delta
 	invince_time -= delta
 	weapon_cooldown -= delta
+	jump_grace_time -= delta
 	
 	match current_state:
 		&"idle":
@@ -83,6 +86,7 @@ func _physics_process(delta):
 				footsteps.pitch_scale = pitch
 				footsteps.play()
 		&"jump":
+			if velocity.length() < 300.0 && jump_grace_time > 0.0: velocity = move_direction * AIRBORNE_SPEED_INIT
 			if move_direction.x != 0.0: velocity.x = move_toward(velocity.x,move_direction.x*AIRBORNE_SPEED_MAX,delta*AIRBORNE_ACCEL)
 			else: velocity.x = move_toward(velocity.x,move_direction.x*MAX_SPEED,delta*AIRBORNE_DECEL)
 			
@@ -95,6 +99,7 @@ func _physics_process(delta):
 		&"death":
 			velocity.x = move_toward(velocity.x,0.0,delta*1500)
 			velocity.y = move_toward(velocity.y,0.0,delta*1500)
+			invince_time = 0.0
 		&"leaving":
 			animate_bounce()
 			velocity.x = move_toward(velocity.x,MAX_SPEED,delta*ACCEL)
@@ -111,6 +116,7 @@ func change_state(new_state):
 	super(new_state)
 	match current_state:
 		&"jump":
+			jump_grace_time = INIT_JUMP_GRACE_TIME
 			play_sound(&"swish",-20.0,1.1)
 			coyote_time = 0.0
 			grounded = false

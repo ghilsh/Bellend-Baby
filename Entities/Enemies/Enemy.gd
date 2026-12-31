@@ -130,6 +130,7 @@ func drop_item():
 		
 		var chosen_weapon = chosen_list[rand].instantiate()
 		get_tree().current_scene.add_child(chosen_weapon)
+		Global.place_sound(global_position,&"item_drop",15.0,1.0)
 		chosen_weapon.global_position = drop_pos
 		chosen_weapon.animate_bounce(60.0)
 		Global.last_weapon = chosen_list[rand]

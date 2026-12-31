@@ -11,7 +11,7 @@ const MAX_TIME := 2.0
 
 var angle := Vector2.ZERO
 var movement_speed := SPEED_INIT
-var can_bounce := 0.0
+var can_bounce := 0.1
 var active_timer := MAX_TIME
 var bounces := 0
 
