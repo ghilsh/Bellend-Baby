@@ -291,3 +291,8 @@ func on_water():
 		pos /= 2
 		if tile_map.get_used_cells().has(pos): edge_count += 1
 	if edge_count == 4: super()
+
+func on_tutorial_spikes():
+	if grounded: 
+		velocity.y = -400
+		receive_damage(0.5,true,false)

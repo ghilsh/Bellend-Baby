@@ -142,9 +142,9 @@ func change_state(new_state):
 			get_tree().call_group(&"slot", &"update")
 			visible = false
 		&"break":
-			Global.place_sound(global_position,&"weapon_break",12.0,0.7)
+			Global.place_sound(global_position,&"weapon_break",-8.0,0.0)
 			Global.player.inventory[Global.current_slot] = null
-			if Global.player.current_state == &"hit": 
+			if Global.player.current_state == &"hit":
 				if Global.player.prev_state == &"jump": Global.player.change_state(&"jump")
 				else: Global.player.change_state(&"idle")
 			get_tree().call_deferred(&"call_group",&"slot", &"update")

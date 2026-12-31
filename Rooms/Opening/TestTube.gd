@@ -38,6 +38,9 @@ func change_state(new_state):
 			$"../Crowbar".global_position = $"../Scientist".global_position
 			$"../Crowbar".visible = true
 			$"../Crowbar".animate_bounce(50.0)
+			await get_tree().create_timer(0.6,false).timeout
+			$"../TutorialSpikes".visible = true
+			$"../SpikeRise".play()
 		&"hit":
 			if hits == 3: 
 				Global.first_time = true

@@ -27,6 +27,7 @@ func body_entered(body):
 		body.change_state(&"leaving")
 		Global.camera.tween_zoom(1.25,0.5)
 		Global.next_room()
+		Global.bested_spikes = true
 
 func tutorial_finished():
 	if tutorial:

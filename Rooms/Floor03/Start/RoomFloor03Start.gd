@@ -13,6 +13,9 @@ func _ready():
 		Global.player.global_position = Vector2(736.0, 480.0)
 		Global.current_slot = 0
 		Global.player.equip_item($Crowbar)
+		if Global.bested_spikes:
+			$SpikeDeactivated.queue_free()
+			$TutorialSpikes.queue_free()
 	Global.reset_gamestate()
 	Global.progress_time = true
 	Global.first_time = false

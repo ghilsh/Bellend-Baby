@@ -58,6 +58,7 @@ func _physics_process(delta):
 				&"Spike": on_hazard()
 				&"Glass": on_glass()
 				&"Water": on_water()
+				&"TutorialSpikes": on_tutorial_spikes()
 	
 	hazard_invince -= delta
 	portal_timer -= delta
@@ -160,3 +161,6 @@ func create_splash(scale_var = Vector2(1,1)):
 func on_vomit():
 	if hazard_invince <= 0.0 && grounded && current_state != &"death": Global.place_sound(global_position,&"splat",-5.0)
 	on_hazard()
+
+func on_tutorial_spikes():
+	pass

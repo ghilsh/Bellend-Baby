@@ -16,6 +16,7 @@ player_knockback = 1100.0
 damage = 2.0
 disabled_ratio = 0.85
 launch_mag = 800.0
+use_sound = &"lightsaber"
 use_sound_vol = -5.0
 
 [node name="Shadow" parent="." index="0"]

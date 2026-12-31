@@ -46,6 +46,7 @@ var in_cutscene := false
 var show_timer := false
 var show_damage := false
 var can_shake := true
+var bested_spikes := false
 
 func _ready():
 	randomize()
@@ -102,9 +103,8 @@ func add_rooms(rooms_list,amount,string_start):
 func create_2d_sound(sound_string, vol : float = 0.0, pitch_mult : float = 1.0):
 	if sound_string == &"": return
 	var audio_player := AudioStreamPlayer2D.new()
-	var rand_pitch : float = (randi_range(85,115) / 100.0) * pitch_mult
 	audio_player.volume_db = vol
-	audio_player.pitch_scale = rand_pitch
+	if pitch_mult != 0.0: audio_player.pitch_scale = (randi_range(85,115) / 100.0) * pitch_mult
 	audio_player.stream = load("res://Assets/Sounds/"+sound_string+".ogg")
 	audio_player.autoplay = true
 	audio_player.finished.connect(audio_player.queue_free)

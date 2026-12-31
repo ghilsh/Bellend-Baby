@@ -92,7 +92,6 @@ max_hp = 999.0
 
 [node name="Lightsaber" parent="." instance=ExtResource("10_sw1tx")]
 position = Vector2(582, 767)
-max_durability = 1.0
 
 [node name="Cat" parent="." instance=ExtResource("11_sw1tx")]
 position = Vector2(1392, 646)

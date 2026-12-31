@@ -240,7 +240,7 @@ offset_left = 1104.0
 offset_top = 616.0
 offset_right = 1147.0
 offset_bottom = 638.0
-text = "v1.2"
+text = "v1.3"
 label_settings = SubResource("LabelSettings_dkc6k")
 
 [node name="TwitterButton" type="TextureButton" parent="Overlay"]
